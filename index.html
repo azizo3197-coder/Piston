@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MNG222 Piston Project — Interactive Study & Defense Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #13161e;
+      --surface2: #1a1e2a;
+      --border: #262b3d;
+      --text: #e4e8f5;
+      --muted: #8e98b6;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+      --c1: #38bdf8; /* Task 1: Sky */
+      --c2: #a78bfa; /* Task 2: Violet */
+      --c3: #f59e0b; /* Task 3: Amber */
+      --c4: #10b981; /* Task 4: Emerald */
+      --c5: #ec4899; /* Task 5: Pink */
+      --c6: #06b6d4; /* Task 6: Cyan */
+      --c7: #f97316; /* Task 7: Orange */
+      --c8: #ef4444; /* Task 8: Red */
+      --c9: #6366f1; /* Home / Primary */
+
+      --accent: var(--c9);
+      --radius: 14px;
+      --sidebar-w: 268px;
+      --font-ar: 'Cairo', sans-serif;
+      --font-en: 'Sora', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f5fa;
+      --surface: #ffffff;
+      --surface2: #eef2f9;
+      --border: #d6ddeb;
+      --text: #141824;
+      --muted: #55607c;
+      --shadow: 0 8px 28px rgba(20, 24, 36, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-ar);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    html[dir="ltr"] body {
+      font-family: var(--font-en);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+
+    /* Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-inline-end: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s;
+    }
+
+    html[dir="rtl"] .sidebar { right: 0; }
+    html[dir="ltr"] .sidebar { left: 0; }
+
+    .sidebar-header {
+      padding: 18px 16px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #818cf8;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .theme-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    /* Language Toggle */
+    .lang-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 10px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: start;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--surface2);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--surface2);
+      color: var(--text);
+      border-color: var(--item-color, var(--accent));
+      box-shadow: inset 3px 0 0 var(--item-color, var(--accent));
+    }
+
+    html[dir="rtl"] .nav-item.active {
+      box-shadow: inset -3px 0 0 var(--item-color, var(--accent));
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .nav-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--item-color, var(--accent));
+    }
+
+    .nav-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-score {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Topbar */
+    .mobile-topbar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 45;
+    }
+
+    .burger-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .mobile-lang-wrap {
+      flex: 1;
+      max-width: 245px;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(3px);
+      z-index: 48;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 28px 34px 64px;
+      max-width: 1120px;
+      margin-inline-start: var(--sidebar-w);
+      width: calc(100% - var(--sidebar-w));
+    }
+
+    /* Header & Tabs */
+    .page-header {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 78ch;
+    }
+
+    .tab-bar {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--surface);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+    }
+
+    .card-title .accent-bar {
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-box {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+      background: color-mix(in srgb, var(--accent) 9%, var(--surface2));
+      font-size: 0.92rem;
+    }
+
+    .callout.warn {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.09);
+    }
+
+    .callout.good {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.09);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Lists */
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .clean-list li {
+      position: relative;
+      padding-inline-start: 18px;
+      font-size: 0.92rem;
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      inset-inline-start: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      min-width: 560px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: start;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface2);
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: color-mix(in srgb, var(--surface2) 55%, transparent);
+    }
+
+    /* Badges */
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .pill-crit { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+    .pill-high { background: rgba(249, 115, 22, 0.18); color: #fb923c; }
+    .pill-med  { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .pill-low  { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+
+    /* Formula Box */
+    .formula-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-inline-start: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin: 10px 0;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    /* Flowchart */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .flow-step {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      position: relative;
+    }
+
+    .flow-step.skipped {
+      border-style: dashed;
+      opacity: 0.72;
+    }
+
+    .flow-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    /* Home Task Cards */
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: start;
+      color: inherit;
+      font-family: inherit;
+    }
+
+    .task-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-accent);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .task-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .task-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--card-accent);
+      background: color-mix(in srgb, var(--card-accent) 15%, transparent);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .task-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .task-card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Quiz UI */
+    .quiz-wrap {
+      max-width: 780px;
+    }
+
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .quiz-q {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: start;
+      padding: 13px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface2));
+    }
+
+    .quiz-opt.correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--text);
+    }
+
+    .quiz-opt.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.16);
+      color: var(--text);
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    /* Footer Nav */
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* SVG Chart */
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      min-width: 540px;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 920px) {
+      .mobile-topbar { display: flex; }
+      .sidebar {
+        transform: translateX(-105%);
+      }
+      html[dir="rtl"] .sidebar {
+        transform: translateX(105%);
+      }
+      .sidebar.open {
+        transform: translateX(0) !important;
+      }
+      .main-content {
+        margin-inline-start: 0;
+        width: 100%;
+        padding: 74px 16px 52px;
+      }
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Topbar -->
+  <header class="mobile-topbar">
+    <button class="burger-btn" id="burgerBtn" aria-label="Menu">☰</button>
+    <div class="mobile-lang-wrap">
+      <div class="lang-toggle" id="mobileLangToggle">
+        <button class="lang-btn" data-lang="ar">عربي المصانع 🏭</button>
+        <button class="lang-btn" data-lang="en">English 🇬🇧</button>
+      </div>
+    </div>
+    <button class="theme-btn" id="mobileThemeBtn" aria-label="Toggle Theme">☀️</button>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-row">
+          <div class="brand-title">
+            <span class="brand-badge">MNG222</span>
+            <span id="sidebarBrandText">بستم Pulsar 150</span>
+          </div>
+          <button class="theme-btn" id="desktopThemeBtn" aria-label="Toggle Theme">☀️</button>
+        </div>
+        <div class="lang-toggle" id="desktopLangToggle">
+          <button class="lang-btn" data-lang="ar">عربي المصانع 🏭</button>
+          <button class="lang-btn" data-lang="en">English 🇬🇧</button>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent"></main>
+  </div>
+
+  <script>
+    // =========================================================
+    // STATE & PERSISTENCE
+    // =========================================================
+    const state = {
+      lang: localStorage.getItem('mng222_lang') || 'ar',
+      theme: localStorage.getItem('mng222_theme') || 'dark',
+      view: 'home', // 'home' | 't1'..'t8'
+      tab: 'summary', // 'summary' | 'quiz'
+      scores: JSON.parse(localStorage.getItem('mng222_scores') || '{}'),
+      quiz: {
+        taskId: null,
+        index: 0,
+        answered: false,
+        selected: null,
+        correctCount: 0,
+        missed: []
+      }
+    };
+
+    const UI = {
+      ar: {
+        brand: 'بستم Pulsar 150',
+        home: 'الرئيسية ونظرة عامة',
+        summaryTab: 'الملخص الهندسي',
+        quizTab: 'اختبار المناقشة',
+        prev: 'السابق',
+        next: 'التالي',
+        backHome: 'العودة للرئيسية',
+        bestScore: 'أعلى درجة',
+        notTaken: 'لم يُختبر بعد',
+        questionOf: (i, n) => `سؤال ${i} من ${n}`,
+        nextQ: 'السؤال التالي',
+        finishQ: 'عرض النتيجة',
+        retakeQ: 'إعادة الاختبار',
+        scoreTitle: 'نتيجتك في الاختبار',
+        perfectMsg: 'الله ينور يا هندسة! جاهز للمناقشة 100% 🔥',
+        goodMsg: 'ممتاز! راجع النقط اللي وقعت منك وهتبقى تمام.',
+        reviewTitle: 'مراجعة الأسئلة اللي غلطت فيها:',
+        yourAns: 'إجابتك:',
+        correctAns: 'الإجابة الصح:'
+      },
+      en: {
+        brand: 'Pulsar 150 Piston',
+        home: 'Home & Overview',
+        summaryTab: 'Summary',
+        quizTab: 'Quiz',
+        prev: 'Previous',
+        next: 'Next',
+        backHome: 'Home',
+        bestScore: 'Best',
+        notTaken: 'Not taken',
+        questionOf: (i, n) => `Question ${i} of ${n}`,
+        nextQ: 'Next Question',
+        finishQ: 'View Score',
+        retakeQ: 'Retake Quiz',
+        scoreTitle: 'Quiz Summary',
+        perfectMsg: 'Outstanding! You are 100% defense-ready.',
+        goodMsg: 'Solid work! Review any missed items below.',
+        reviewTitle: 'Missed Questions Review:',
+        yourAns: 'Your answer:',
+        correctAns: 'Correct answer:'
+      }
+    };
+
+    // =========================================================
+    // TASKS METADATA
+    // =========================================================
+    const TASKS = [
+      { id: 't1', color: 'var(--c1)', code: 'TASK 1', ar: 'المكون ووظيفته', en: 'Component & Function', descAr: 'تشريح البستم، الـ 9 مميزات، الأحمال، ومقاسات الـ OEM.', descEn: 'Piston anatomy, 9 OEM features, loads & reconciled dimensions.' },
+      { id: 't2', color: 'var(--c2)', code: 'TASK 2', ar: 'الخامة وأدلة التصنيع', en: 'Material & Evidence', descAr: 'اختبارات الكثافة والمغناطيس، سبيكة EN AC-48000-T6، وعلامات التشغيل.', descEn: 'NDT density/magnet tests, EN AC-48000-T6 & visual process marks.' },
+      { id: 't3', color: 'var(--c3)', code: 'TASK 3', ar: 'اللوحة والتفاوتات', en: 'Drawing & Tolerances', descAr: 'الـ 4 ازدواجات ISO 286، التفاوتات الهندسية GD&T، والخشونة Ra.', descEn: '4 ISO 286 fits, GD&T matrix, surface roughness Ra & ISO 2768.' },
+      { id: 't4', color: 'var(--c4)', code: 'TASK 4', ar: 'خطة التصنيع وخط السير', en: 'Manufacturing Plan', descAr: 'الـ 17 عملية من الصهر للتغليف (وليه Op 90 ملغية).', descEn: '17-op route sheet from melting to packing (and skipped Op 90).' },
+      { id: 't5', color: 'var(--c5)', code: 'TASK 5', ar: 'حسابات التصنيع', en: 'Process Calculations', descAr: 'زمن الصب وتشفرينوف، خراطة الـ Cam، وريمر تقب البنز.', descEn: 'Pour time & Chvorinov, Cam CNC turning & pin-bore reaming.' },
+      { id: 't6', color: 'var(--c6)', code: 'TASK 6', ar: 'اختيار المسار والفلوس', en: 'Selection & Economics', descAr: 'مقارنة المسارات A/B/C، نقطة التعادل 5k–60k، والـ Takt Time.', descEn: 'Routes A/B/C, $6.13/part cost, 5k–60k break-even & takt time.' },
+      { id: 't7', color: 'var(--c7)', code: 'TASK 7', ar: 'السلامة والبيئة (HSE)', en: 'HSE & Environment', descAr: 'مصفوفة المخاطر 5×5، كفاءة الخامة 91%، واستهلاك الطاقة.', descEn: '5×5 ISO 45001 risk matrix, 91% material utilization & energy.' },
+      { id: 't8', color: 'var(--c8)', code: 'TASK 8 + APP A', ar: 'نقط الضعف وأسئلة المناقشة', en: 'Critical Eval & App A', descAr: 'أكبر 3 عيوب في الخطة + الـ 6 نقط المفتوحة في الملحق A.', descEn: '3 critical weaknesses & 6 open technical items (Appendix A).' }
+    ];
+
+    // =========================================================
+    // QUIZZES DATA (Bilingual, 4-5 Qs per Task)
+    // =========================================================
+    const QUIZZES = {
+      t1: [
+        {
+          q: { ar: 'ليه تاج البستم (Crown) بيتساب زي ما طلع من السباكة (As-cast) من غير خراطة؟', en: 'Why is the piston crown left as-cast without machining?' },
+          opts: {
+            ar: ['عشان نوفر وقت الخراطة بس', 'عشان نحافظ على الحبيبات الناعمة (Fine grain) اللي بتدي متانة ومقاومة حرارة أعلى', 'عشان نزود الخلوص مع السلندر', 'عشان يمسك الزيت أحسن'],
+            en: ['Only to save turning time', 'To retain the fine chilled grain structure for higher strength & heat resistance', 'To increase cylinder liner clearance', 'To retain more lubricating oil']
+          },
+          ans: 1,
+          exp: { ar: 'طبقة السباكة السطحية بتبقى حبيباتها ناعمة جداً، فبتستحمل حرارة وضغط الحريق وتطول عمر البستم.', en: 'Leaving the crown as-cast preserves the fine solidified grain structure, improving strength, heat resistance, and piston life.' }
+        },
+        {
+          q: { ar: 'إيه فايدة ترحيل تقب البنز (Pin-bore offset) في البستم؟', en: 'What is the purpose of the pin-bore offset?' },
+          opts: {
+            ar: ['تسهيل تركيب الشنابر', 'تقليل وزن البستم', 'يخلي البستم يميل بنعومة عند النقطة الميتة العليا والسفلى من غير ما يخبط في السلندر (Piston slap)', 'زيادة ضغط الحريق'],
+            en: ['Easier ring installation', 'Weight reduction', 'Smooth tilting at TDC/BDC without slapping the liner, reducing engine noise', 'Higher combustion pressure']
+          },
+          ans: 2,
+          exp: { ar: 'الترحيل بيمنع خبطة البستم في جدار السلندر (Piston slap) وبيقلل صوت الموتور.', en: 'Pin-bore offset allows smooth tilting at TDC and BDC, preventing liner slap and reducing engine noise.' }
+        },
+        {
+          q: { ar: 'قد إيه تقريباً من حرارة البستم بتتصرف عن طريق الشنابر وجدار السلندر؟', en: 'Approximately what percentage of piston heat rejection occurs via the rings and liner?' },
+          opts: { ar: ['~25%', '~45%', '~65%', '~90%'], en: ['~25%', '~45%', '~65%', '~90%'] },
+          ans: 2,
+          exp: { ar: 'حوالي 65% من الحرارة بتتهرب من التاج للشنابر ومنها لجدار السلندر.', en: 'About 65% of piston heat rejection goes through the piston rings to the cylinder liner.' }
+        },
+        {
+          q: { ar: 'ليه الفريق اعتمد مقاسات الـ OEM في الرسم بدل مقاسات القياس اليدوي؟', en: 'Why did the team use official OEM datasheet dimensions for the CAD drawing?' },
+          opts: {
+            ar: ['لأن مقاسات العينة كانت فيها فروقات عن الـ Standard (زي تقب البنز Ø14 بدل Ø15)', 'لأن العينة كانت مكسورة', 'لأن الميكرومتر كان بايظ', 'لأن الكتالوج أسهل'],
+            en: ['Measured specimen dimensions deviated from standard values (e.g., pin bore Ø14.00 vs Ø15.00 mm)', 'The specimen was broken', 'No caliper was available', 'Datasheet values are simpler']
+          },
+          ans: 0,
+          exp: { ar: 'جدول 1.2 أظهر فروقات زي القطر Ø55.00 بدل Ø55.16 وتقب البنز Ø14 بدل Ø15، فتم اعتماد مقاسات OEM الرسمية (Ø56.00 bore / Ø55.964 skirt).', en: 'Table 1.2 showed deviations from standard values, so reconciled OEM values (56.000 mm bore, 55.964 mm skirt) were adopted.' }
+        }
+      ],
+      t2: [
+        {
+          q: { ar: 'نتيجة اختبار الكثافة بالكتلة وإزاحة المية (120.5 g / 44.6 cm³) طلعت كام؟', en: 'What density was calculated from the NDT mass (120.5 g) and water displacement (44.6 cm³)?' },
+          opts: { ar: ['7.85 g/cm³', '2.70 ± 0.03 g/cm³', '4.50 ± 0.05 g/cm³', '1.80 ± 0.02 g/cm³'], en: ['7.85 g/cm³', '2.70 ± 0.03 g/cm³', '4.50 ± 0.05 g/cm³', '1.80 ± 0.02 g/cm³'] },
+          ans: 1,
+          exp: { ar: '120.5 ÷ 44.6 = 2.702 ≈ 2.70 ± 0.03 g/cm³، وده مطابق لسبائك الألومنيوم-سيليكون (2.68–2.74).', en: 'ρ = 120.5 / 44.6 = 2.70 ± 0.03 g/cm³ (±1.20% uncertainty), matching Al-Si alloys.' }
+        },
+        {
+          q: { ar: 'ليه اخترنا سبيكة EN AC-48000-T6 (AlSi12CuNiMg) بدل الحديد الزهر؟', en: 'Why is EN AC-48000-T6 chosen over grey cast iron?' },
+          opts: {
+            ar: ['أغلى في السعر', 'وزن أخف يقلل القصور الذاتي عند 9,000 rpm وتوصيل حراري أعلى بحوالي 3 أضعاف', 'أصعب في السباكة', 'بتنجذب للمغناطيس'],
+            en: ['Higher cost', 'Lower density cuts inertia at 9,000 rpm and ~3× higher thermal conductivity', 'Harder to cast', 'Magnetic properties']
+          },
+          ans: 1,
+          exp: { ar: 'الألومنيوم أخف بكتير فبيقلل أحمال القصور الذاتي في السرعات العالية، وبيبرد أحسن بـ 3 أضعاف في موتور تبريد هواء.', en: 'Low density cuts reciprocating inertia at 9,000 rpm and ~3× higher thermal conductivity aids air-cooled heat rejection.' }
+        },
+        {
+          q: { ar: 'إيه الدليل البصري على إن التجويف الداخلي (Under-crown) معمول بالسباكة في اسطمبة معدنية (GDC)؟', en: 'What visual evidence confirms gravity permanent-mold casting with a collapsible steel core?' },
+          opts: {
+            ar: ['خطوط خراطة دائرية ناعمة', 'زوايا سحب (Draft angles 3°–5°)، خطوط فصل (Parting lines)، وسطح خشن مطفي', 'تقب لامع زي المراية', 'لون أسود على الجونلة'],
+            en: ['Fine circumferential turning grooves', 'Draft angles (3°–5°), faint parting lines, and matte as-cast granular texture', 'Mirror-smooth pin bore', 'Dark skirt coating']
+          },
+          ans: 1,
+          exp: { ar: 'السطح المطفي الخشن وزوايا السحب 3°–5° وخطوط الفصل كلها بصمات واضحة للاسطمبة المعدنية والدليك المفكك.', en: 'As-cast matte texture, 3°–5° draft angles, and parting lines confirm a reusable multi-piece steel die and collapsible core.' }
+        },
+        {
+          q: { ar: 'إيه القصور (Limitation) المذكور في Task 2 بخصوص الخامة؟', en: 'What key limitation is noted in Task 2 regarding material identification?' },
+          opts: {
+            ar: ['مفيش اختبار مغناطيس اتعمل', 'مفيش تحليل كيميائي أو اختبار صلادة اتعمل على العينة عشان يثبت 100% إنها EN AC-48000-T6', 'الكثافة طلعت غلط', 'الوزن مش معروف'],
+            en: ['No magnet test was done', 'No chemical analysis or hardness test was performed to confirm the specimen is specifically EN AC-48000-T6', 'Density was wrong', 'Mass was not measured']
+          },
+          ans: 1,
+          exp: { ar: 'الاختبارات كانت غير إتلافية فقط، فمفيش تحليل كيميائي أو صلادة يؤكد السبيكة ومعالجة الـ T6 بشكل قاطع.', en: 'Only NDT was performed; no chemical composition or hardness data exists to positively confirm EN AC-48000-T6.' }
+        }
+      ],
+      t3: [
+        {
+          q: { ar: 'إيه نوع الازدواج (Fit) بين جونلة البستم وجدار السلندر (Ø56 H7/f6) والمدى بتاع الخلوص؟', en: 'What is the fit type and clearance range for Fit 1 (Piston skirt to liner, Ø56 H7/f6)?' },
+          opts: {
+            ar: ['شحط (Interference) -0.030 إلى -0.079 mm', 'خلوص (Clearance) 0.030 إلى 0.079 mm', 'انتقالي (Transition)', 'خلوص 0.006 إلى 0.025 mm'],
+            en: ['Interference (-0.030 to -0.079 mm)', 'Clearance (0.030 to 0.079 mm)', 'Transition fit', 'Clearance (0.006 to 0.025 mm)']
+          },
+          ans: 1,
+          exp: { ar: 'التقب 56.000–56.030 والعمود 55.951–55.970، فالخلوص من 0.030 لـ 0.079 mm عشان يستوعب تمدد الألومنيوم (19) قصاد الزهر (11).', en: 'Hole 56.000–56.030, Shaft 55.951–55.970 → Clearance 0.030–0.079 mm to accommodate higher Al thermal expansion.' }
+        },
+        {
+          q: { ar: 'ليه ازدواج تقب البنز (Ø15 H6/g5) محتاج توفيق بالقياس (Selective pairing)؟', en: 'Why does the pin-to-bore fit (Ø15 H6/g5) require selective pairing?' },
+          opts: {
+            ar: ['لأنه بيعمل شحط', 'لأن أقصى خلوص فيه +0.025 mm وده أكبر من الحد الأقصى بتاع OEM (+0.017 mm)', 'لأن أقل خلوص فيه 0', 'عشان البنز ألومنيوم'],
+            en: ['It causes interference', 'Its max clearance (+0.025 mm) exceeds the OEM maximum (+0.017 mm)', 'Its min clearance is zero', 'The pin is aluminium']
+          },
+          ans: 1,
+          exp: { ar: 'الحد الأدنى مظبوط (+0.006 mm) لكن الأقصى (+0.025 mm) معدي الـ 0.017 mm، فلازم نقيس ونوفق كل بنز مع التقبة بتاعته.', en: 'H6/g5 gives +0.006 to +0.025 mm, exceeding OEM max +0.017 mm, so pins and bores must be paired by measured size.' }
+        },
+        {
+          q: { ar: 'إيه أنعم سطح مطلوب في البستم كله (أقل قيمة خشونة Ra)؟', en: 'Which piston surface requires the finest (lowest) surface roughness Ra?' },
+          opts: {
+            ar: ['تاج البستم (3.2–6.3 µm)', 'مجاري الشنابر (0.8–1.6 µm)', 'تقب البنز (0.2–0.4 µm)', 'التجويف الداخلي (6.3–12.5 µm)'],
+            en: ['Crown top face (3.2–6.3 µm)', 'Ring grooves (0.8–1.6 µm)', 'Gudgeon pin boss bore (0.2–0.4 µm)', 'Under-crown cavity (6.3–12.5 µm)']
+          },
+          ans: 2,
+          exp: { ar: 'تقب البنز بيتشطب ريمر وهوننج عشان يوصل لـ Ra 0.2–0.4 µm (نعومة مراية) يمنع التآكل تحت الأحمال العالية.', en: 'The pin bore requires Ra 0.2–0.4 µm via reaming/honing to prevent fatigue scoring under reciprocating loads.' }
+        },
+        {
+          q: { ar: 'إيه التفاوت الهندسي (GD&T) المطلوب لتمركز تقبين البنز قصاد بعض (Coaxiality)؟', en: 'What is the GD&T coaxiality tolerance for the opposing pin-boss bores?' },
+          opts: { ar: ['Ø0.008 mm بالنسبة لـ Datum B', '0.012 mm بالنسبة لـ Datum A', '0.050 mm', '0.100 mm'], en: ['Ø0.008 mm to Datum B', '0.012 mm to Datum A', '0.050 mm', '0.100 mm'] },
+          ans: 0,
+          exp: { ar: 'التمركز Ø0.008 mm يمنع ميلان البنز وتحميل الحواف (Edge loading) على بيل الموتور.', en: 'Ø0.008 mm coaxiality to common Datum B prevents pin misalignment and connecting-rod edge loading.' }
+        }
+      ],
+      t4: [
+        {
+          q: { ar: 'ليه العملية رقم Op 90 مش موجودة في جدول خط السير (Route Sheet)؟', en: 'Why is Operation 90 intentionally omitted from the route sheet?' },
+          opts: {
+            ar: ['غلطة ترقيم', 'لأن تاج البستم (Crown) بيتساب As-cast ومبيتخرطش', 'لأن المعالجة الحرارية اتلغت', 'لأن الطلاء مش مطلوب'],
+            en: ['Numbering typo', 'Because the piston crown is retained as-cast and not machined', 'Heat treatment was removed', 'Coating was skipped']
+          },
+          ans: 1,
+          exp: { ar: 'Op 90 كانت مخصصة لخراطة التاج، واتشالت لأن مواصفة USHA بتشترط ترك التاج As-cast.', en: 'Op 90 is skipped because OEM specification keeps the crown top face as-cast.' }
+        },
+        {
+          q: { ar: 'إمتى بنعمل المعالجة الحرارية T6 (Op 70) في خط الإنتاج؟', en: 'When is T6 heat treatment (Op 70) performed in the process sequence?' },
+          opts: {
+            ar: ['بعد التشطيب النهائي والـ MoS₂', 'بعد السباكة والفحص المبدئي، وقبل عمليات التشغيل على الـ CNC', 'قبل الصهر', 'بعد التغليف'],
+            en: ['After final CNC & MoS₂ coating', 'After casting & initial inspection, and BEFORE precision CNC machining', 'Before melting', 'After packing']
+          },
+          ans: 1,
+          exp: { ar: 'لازم T6 تتعمل قبل الـ CNC عشان أي تشوه حراري (Distortion) من التبريد المفاجئ (Quench) يتشال في الخراطة.', en: 'T6 is done before CNC finishing so any quench distortion is removed during machining and T6 strength is achieved.' }
+        },
+        {
+          q: { ar: 'إيه درجات حرارة وزمن معالجة الـ T6 المخططة في الخطة؟', en: 'What are the planned T6 heat-treatment parameters in Op 70?' },
+          opts: {
+            ar: ['تخمير 720 °C ثم تبريد هواء', 'معالجة محلولية ~505 °C (4–6h)، تسقية 60–80 °C، وتعتيق ~175 °C (6–10h)', 'تسخين 300 °C لمدة ساعة', 'تعتيق 200 °C فقط'],
+            en: ['Anneal 720 °C, air cool', 'Solution ~505 °C (4–6 h), quench 60–80 °C, aging ~175 °C (6–10 h)', 'Heat 300 °C for 1 h', 'Aging 200 °C only']
+          },
+          ans: 1,
+          exp: { ar: 'دي خطوات الـ T6 الكلاسيكية لسبيكة EN AC-48000 (مع ملاحظة إنها قيم تخطيطية محتاجة اعتماد تجريبي).', en: 'Solutionize ~505 °C (4–6 h), warm water quench 60–80 °C, artificial aging ~175 °C (6–10 h).' }
+        },
+        {
+          q: { ar: 'ليه عملية تفريز تجاويف الصبابات (Op 140) مكتوب جنبها "شرطية / Conditional"؟', en: 'Why is Op 140 (Valve-relief contouring) marked as conditional?' },
+          opts: {
+            ar: ['لأن بيانات المشروع مش محددة هل التجاويف بتطلع من الاسطمبة ولا بتتفرز على CNC', 'لأن الموتور مفيهوش صبابات', 'لأنها غالية أوي', 'لأنها بتتعمل يدوي'],
+            en: ['Project data does not specify whether valve reliefs are cast-in or CNC machined', 'The engine has no valves', 'It is too expensive', 'It is done manually']
+          },
+          ans: 0,
+          exp: { ar: 'لو الاسطمبة بتطلعها جاهزة مش هنحتاج Op 140، ولو اللوحة طلبت تفريزها هنعملها على VMC.', en: 'It is only executed on the CNC VMC if the reliefs are not formed directly in the permanent mold.' }
+        }
+      ],
+      t5: [
+        {
+          q: { ar: 'حسب قاعدة تشفورينوف (Chvorinov)، نسبة زمن تجمد المغذي لزمن تجمد التاج (t_r / t_crown) طلعت كام؟', en: 'Using Chvorinov’s rule, what is the solidification time ratio t_r / t_crown?' },
+          opts: { ar: ['1.5', '4.12', '7.5', '12.0'], en: ['1.5', '4.12', '7.5', '12.0'] },
+          ans: 2,
+          exp: { ar: 'معامل التاج = 1.50 mm ومعامل المغذي = 4.12 mm، إذن (4.12 / 1.50)² = 7.5، يعني المغذي بيفضل سايح أطول ويغذي التاج.', en: '(4.12 / 1.50)² = 7.5, proving the riser freezes much later than the 3.00 mm crown and can feed shrinkage.' }
+        },
+        {
+          q: { ar: 'في خراطة الجونلة (Op 100)، الخشونة النظرية Ra = f² / (32·r_ε) طلعت كام؟', en: 'In Op 100 (Cam CNC skirt turning), what was the theoretical roughness Ra?' },
+          opts: { ar: ['0.25 µm', '0.80 µm', '1.56 µm (على الحافة تحت الحد الأقصى 1.6 µm)', '3.20 µm'], en: ['0.25 µm', '0.80 µm', '1.56 µm (borderline under the 1.6 µm max)', '3.20 µm'] },
+          ans: 2,
+          exp: { ar: '0.20² ÷ (32 × 0.80) = 1.56 µm، قريبة جداً من الـ 1.6 µm فممكن نحتاج نقلل التغذية شوية في الواقع.', en: 'Ra ≈ 0.20² / (32 × 0.80) = 1.56 µm, right below the 1.6 µm limit, so feed may need slight reduction.' }
+        },
+        {
+          q: { ar: 'زمن الشوط الواحد لخراطة الجونلة (Op 100) وريمر تقب البنز (Op 120) طلعوا كام بالترتيب؟', en: 'What are the calculated pass times for skirt turning (Op 100) and pin-bore reaming (Op 120)?' },
+          opts: { ar: ['1.66 s و 10.8 s', '10.8 s و 20.8 s', '20.8 s و 50.0 s', '5.0 s و 15.0 s'], en: ['1.66 s & 10.8 s', '10.8 s & 20.8 s', '20.8 s & 50.0 s', '5.0 s & 15.0 s'] },
+          ans: 1,
+          exp: { ar: 'الخراطة: 36.70 ÷ 204 = 0.180 min = 10.8 s، والريمر: 22 ÷ 63.6 = 0.346 min = 20.8 s.', en: 'Turning: 36.70/204 = 10.8 s; Reaming: 22/63.6 = 20.8 s.' }
+        },
+        {
+          q: { ar: 'إيه اللي يحصل لو زودنا درجة حرارة الاسطمبة المعدنية (Mold temp) زيادة عن اللزوم؟', en: 'What happens if the permanent-mold temperature is set too high?' },
+          opts: {
+            ar: ['التبريد يبقى أسرع والحبيبات أنعم', 'التجمد يبطأ، الحبيبات تخشن، وزمن الدورة وعيوب الانكماش تزيد', 'المعدن يقفش وما يملاش الاسطمبة', 'الوزن يقل'],
+            en: ['Faster cooling and finer grain', 'Slower solidification, coarser structure, longer cycle time & shrinkage defects', 'Misruns and incomplete filling', 'Lower piston mass']
+          },
+          ans: 1,
+          exp: { ar: 'الاسطمبة السخنة أوي بتسحب الحرارة ببطء فتخشن الحبيبات وتزود الانكماش وزمن الدورة.', en: 'Excessive mold temperature slows heat extraction, coarsening grain structure and increasing cycle time and shrinkage risk.' }
+        }
+      ],
+      t6: [
+        {
+          q: { ar: 'ليه استبعدنا السباكة بالضغط العالي (HPDC) من البداية؟', en: 'Why was conventional High-Pressure Die Casting (HPDC) excluded at screening?' },
+          opts: {
+            ar: ['عشان بطيئة', 'لأن الملء المضطرب بيحبس غازات بتعمل فقاعات (Blistering) وقت معالجة الـ T6 عند 505 °C', 'لأنها مش بتنفع للألومنيوم', 'لأن سطحها خشن أوي'],
+            en: ['Too slow', 'Turbulent filling entraps gas porosity that blisters during ~505 °C T6 solutionizing', 'Cannot cast aluminium', 'Too rough surface']
+          },
+          ans: 1,
+          exp: { ar: 'الـ HPDC بيحبس هوا جوه المعدن، وأول ما تدخله فرن الـ T6 على 505 °C الهوا بيتمدد ويعمل فقاعات تبوظ البستم.', en: 'Entrapped gas porosity in HPDC expands and causes surface blistering during ~505 °C T6 heat treatment.' }
+        },
+        {
+          q: { ar: 'تكلفة البستم الواحد في المسار المختار (Route A: GDC) عند 30,000 حتة/سنة طلعت كام؟', en: 'What is the total unit cost for Route A (GDC) at the target 30,000 units/year?' },
+          opts: { ar: ['$9.47 / part', '$7.53 / part', '$6.13 / part', '$5.20 / part'], en: ['$9.47 / part', '$7.53 / part', '$6.13 / part', '$5.20 / part'] },
+          ans: 2,
+          exp: { ar: 'ثابت $28,000 ÷ 30,000 = $0.933 + متغير $5.20 = $6.13 للحتة (توفير $100k عن الرمل و $42k عن الـ Squeeze).', en: 'F/Q ($28,000/30,000 = $0.933) + Vc ($5.20) = $6.13/part.' }
+        },
+        {
+          q: { ar: 'إيه هي نافذة الإنتاج المثالية (Optimal Window) اللي المسار A بيكسب فيها اقتصادياً؟', en: 'What is the economically optimal production volume window for Route A?' },
+          opts: { ar: ['أقل من 5,000 حتة/سنة', 'من 5,000 لـ 60,000 حتة/سنة', 'أكتر من 60,000 حتة/سنة', 'من 10,000 لـ 30,000 فقط'], en: ['Below 5,000 parts/yr', '5,000 to 60,000 parts/yr', 'Above 60,000 parts/yr', '10,000 to 30,000 only'] },
+          ans: 1,
+          exp: { ar: 'تحت 5,000 الرمل (Route B) أرخص، وفوق 60,000 الـ Squeeze (Route C) أرخص؛ والـ 30,000 في قلب منطقة Route A.', en: 'Q_BE1 (B vs A) = 5,000/yr; Q_BE2 (A vs C) = 60,000/yr. Target 30,000 sits squarely inside Route A’s window.' }
+        },
+        {
+          q: { ar: 'الـ Takt Time المطلوب في وردية واحدة (31,000 حتة شامل 3% هالك) طلع كام؟', en: 'What is the required single-shift Takt Time for 31,000 gross starts/year?' },
+          opts: { ar: ['50 ثانية/حتة', '217.7 ثانية/حتة (3.63 دقيقة)', '10.8 ثانية/حتة', '600 ثانية/حتة'], en: ['50 s/part', '217.7 s/part (3.63 min/part)', '10.8 s/part', '600 s/part'] },
+          ans: 1,
+          exp: { ar: '112,500 دقيقة ÷ 31,000 = 3.63 دقيقة = 217.7 ثانية/حتة، وكل المكن أسرع من كده فماكينة واحدة من كل نوع تكفي.', en: '112,500 min / 31,000 = 3.63 min = 217.7 s/part (~16.5 parts/hr); 1 unit of each machine is sufficient.' }
+        }
+      ],
+      t7: [
+        {
+          q: { ar: 'أخطر عملية في المصنع كله (Initial Risk = 20 Critical) هي أنهي عملية وليه؟', en: 'Which operation carries the highest initial risk (Ri = 20, Critical) and why?' },
+          opts: {
+            ar: ['Op 100 خراطة CNC', 'Op 20 الصهر (انفجار بخار من سبايك مبلولة وطرطشة ألومنيوم 720 °C)', 'Op 170 فحص CMM', 'Op 180 التغليف'],
+            en: ['Op 100 CNC turning', 'Op 20 Melting (wet-ingot steam explosion & ~720 °C molten Al splash)', 'Op 170 CMM inspection', 'Op 180 Packing']
+          },
+          ans: 1,
+          exp: { ar: 'نقطة مية واحدة على ألومنيوم 720 °C بتعمل انفجار بخار، فالحل تسخين وتجفيف السبايك فوق 150 °C + شفاط LEV + بدلة ألومنيوم.', en: 'Moisture in ~720 °C molten Al causes violent steam explosions; mitigated by preheating ingots >150 °C, LEV, and FR suit.' }
+        },
+        {
+          q: { ar: 'إيه نسبة استغلال الخامة الصافية (Net plant utilization) بعد إعادة صهر المصبات والرايش النظيف؟', en: 'What is the net plant material utilization after 95% in-house remelting of gates/risers?' },
+          opts: { ar: ['74.06%', '91.08%', '50.0%', '99.5%'], en: ['74.06%', '91.08%', '50.0%', '99.5%'] },
+          ans: 1,
+          exp: { ar: 'في المرة الواحدة (Single-pass) بتبقى 74.06%، لكن مع إعادة صهر المصبات بتوصل لـ 91.08% (قريبة جداً من 90.91% في Task 5).', en: 'Single-pass gross is 74.06% (162.7 g pour), rising to 91.08% net plant utilization after 95% gate/riser remelting.' }
+        },
+        {
+          q: { ar: 'أنهي عملية رقم 1 في استهلاك الطاقة في المصنع؟', en: 'Which operation ranks #1 in energy intensity?' },
+          opts: { ar: ['Op 160 فرن طلاء MoS₂', 'Op 100 خراطة CNC', 'Op 20 الصهر والتثبيت عند 720 °C', 'Op 130 التثقيب'], en: ['Op 160 MoS₂ curing', 'Op 100 CNC turning', 'Op 20 Melting & Holding at 720 °C', 'Op 130 Drilling'] },
+          ans: 2,
+          exp: { ar: 'الصهر والتثبيت عند 720 °C هو الأعلى (0.8–1.0 kWh/kg)، يليه فرن الـ T6 في المركز التاني.', en: 'Op 20 Melting & Holding (~0.8–1.0 kWh/kg) ranks #1, followed by Op 70 T6 heat treatment.' }
+        },
+        {
+          q: { ar: 'إزاي عالجنا انبعاثات غاز الكلور (Cl₂/HCl) في عملية الصهر Op 20؟', en: 'How are chlorine (HCl/Cl₂) emissions eliminated in Op 20?' },
+          opts: {
+            ar: ['استبدلنا أقراص الكلور بنزع الغازات الدوار بغاز خامل (Ar/N₂)', 'فتحنا الشبابيك', 'قللنا درجة الحرارة لـ 400 °C', 'استخدمنا مية'],
+            en: ['Replacing chlorine flux tablets with inert Ar/N₂ rotary degassing', 'Opening windows', 'Lowering melt temp to 400 °C', 'Using water spray']
+          },
+          ans: 0,
+          exp: { ar: 'نزع الغازات بغاز الأرجون أو النيتروجين الخامل بيلغي تماماً انبعاثات الكلور السامة.', en: 'Inert Ar/N₂ rotary degassing replaces chlorine flux tablets, eliminating HCl/Cl₂ emissions.' }
+        }
+      ],
+      t8: [
+        {
+          q: { ar: 'ليه فرز البنوز والتقوب لمجموعتين (2 size grades) مش كفاية لحل مشكلة خلوص البنز؟', en: 'Why is sorting pins and bores into two equal size grades insufficient for Weakness 1?' },
+          opts: {
+            ar: ['لأنه بيدي خلوص يوصل لـ 21 µm و 19.5 µm، وده لسه أكبر من حد الـ OEM (17 µm)', 'لأنه بيخلي البنز يقفش', 'لأنه مستحيل يتقاس', 'لأنه غالي بس'],
+            en: ['Large+large gives up to 21 µm and small+small up to 19.5 µm, still exceeding OEM 17 µm', 'It causes interference', 'It cannot be measured', 'Cost only']
+          },
+          ans: 0,
+          exp: { ar: 'حتى مع مجموعتين، أقصى خلوص بيوصل 19.5–21 µm؛ فلازم قياس فعلي وتوفيق كل بنز مع تقبه بحد 6–17 µm مع SPC بـ Cpk ≥ 1.33.', en: 'Two grades still yield up to 21 µm clearance; actual size pairing (6–17 µm) and SPC (Cpk ≥ 1.33) are required.' }
+        },
+        {
+          q: { ar: 'إيه المعيار القياسي المطلوب لاعتماد العمليات الخاصة (السباكة، T6، طلاء MoS₂) قبل التشغيل؟', en: 'Which ISO standard clause governs validation of special processes (casting, T6, MoS₂) before release?' },
+          opts: { ar: ['ISO 2768-m', 'ISO 9001:2015 Clause 8.5.1(f)', 'ISO 1302', 'ISO 31000'], en: ['ISO 2768-m', 'ISO 9001:2015 Clause 8.5.1(f)', 'ISO 1302', 'ISO 31000'] },
+          ans: 1,
+          exp: { ar: 'العمليات اللي نتيجتها مش بتبان بالقياس الظاهري بس لازم تتعتمد قبل الإنتاج طبقاً لـ ISO 9001:2015 Clause 8.5.1(f) مع اختبار التصاق ISO 2409.', en: 'Special processes require pre-release validation under ISO 9001:2015 Clause 8.5.1(f), EN 1706 T6 qualification, and ISO 2409 adhesion tests.' }
+        },
+        {
+          q: { ar: 'إيه اللي ناقص في جدول خط السير (Task 4) بخصوص السلامة (Weakness 3)؟', en: 'What is missing from the Task 4 route sheet according to Weakness 3?' },
+          opts: {
+            ar: ['مفيش نقاط توقف إجبارية للسلامة (Mandatory Go/No-Go safety hold points) قبل الصب والـ LEV', 'مفيش طفايات حريق', 'مفيش أرقام عمليات', 'مفيش CNC'],
+            en: ['Mandatory go/no-go safety hold points (pre-pour dryness & LEV checks) and engineering isolation gates', 'Fire extinguishers', 'Operation numbers', 'CNC machines']
+          },
+          ans: 0,
+          exp: { ar: 'لازم نربط فرن تسخين السبايك (≥150 °C) بـ Interlock ومغرفة أوتوماتيك، ونحط نقط فحص Go/No-Go إجبارية في الـ Route Sheet.', en: 'Embed pre-pour dryness and LEV checks as mandatory go/no-go gates, plus ≥150 °C interlocked ingot preheating and automated dosing.' }
+        },
+        {
+          q: { ar: 'إيه التناقض المذكور في الملحق A (Appendix A) بخصوص طلاء الجونلة؟', en: 'What discrepancy is noted in Appendix A regarding the skirt coating?' },
+          opts: {
+            ar: ['الـ OEM كاتب D-10، الخطة فيها MoS₂، والصور مبينة جونلة لامعة رغم إن جدول 2.1 كاتب طلاء غامق', 'الطلاء معمول من ذهب', 'الجونلة مش موجودة', 'السمك 5 مم'],
+            en: ['OEM specifies D-10, plan uses MoS₂, and photos show a bright skirt while Table 2.1 records a dark coating', 'Coating is gold', 'Skirt is missing', 'Thickness is 5 mm']
+          },
+          ans: 0,
+          exp: { ar: 'دي من أشهر أسئلة المناقشة: لازم نأكد نوع الطلاء الفعلي وحالته على العينة.', en: 'A classic defense question: confirm actual coating type and condition vs. OEM D-10 and MoS₂.' }
+        }
+      ]
+    };
+
+    // =========================================================
+    // CONTENT BUILDERS (Bilingual)
+    // =========================================================
+    function renderHome(isAr) {
+      const team = ['Malak Elshabrawy', 'Azza Elgaml', 'Mariam Hegazy', 'Zeyad Ahmad', 'Yahya Salah'];
+      const cardsHtml = TASKS.map(t => {
+        const sc = state.scores[t.id];
+        const badge = sc
+          ? `<span class="nav-score">${UI[state.lang].bestScore}: ${sc.best}/${sc.total}</span>`
+          : `<span class="pill" style="background:var(--surface2);color:var(--muted)">${UI[state.lang].notTaken}</span>`;
+        return `
+          <button class="task-card" style="--card-accent:${t.color}" onclick="navigate('${t.id}')">
+            <div>
+              <div class="task-card-top">
+                <span class="task-tag">${t.code}</span>
+                ${badge}
+              </div>
+              <h3>${isAr ? t.ar : t.en}</h3>
+              <p style="margin-top:6px">${isAr ? t.descAr : t.descEn}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="page-header">
+          <div class="eyebrow">Nile University • MNG222 • USHA NCS67</div>
+          <h1 class="page-title">${isAr ? 'دليل المذاكرة والمناقشة — مشروع بستم Bajaj Pulsar 150cc' : 'Reverse Engineering & Process Planning — Bajaj Pulsar 150cc Piston'}</h1>
+          <p class="page-subtitle">${isAr
+            ? 'ملخص تفاعلي كامل لتقرير الهندسة العكسية وخطة تصنيع بستم موتوسيكل Bajaj Pulsar 150cc DTSi BS-IV (كود USHA NCS67 — شركة Shriram Pistons & Rings)، متقسم بـ 8 مهام + الملحق A + اختبارات مناقشة.'
+            : 'Complete interactive study & defense guide for the MNG222 Course Project Report: Bajaj Pulsar 150cc DTSi BS-IV Piston (USHA Part No. NCS67, Shriram Pistons & Rings Ltd.), covering Tasks 1–8, Appendix A, and interactive quizzes.'}</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'الخلاصة في 4 أرقام (ورقة الغش السريعة)' : 'Key Project Specifications'}</div>
+          <div class="grid-4">
+            <div class="kpi-box">
+              <div class="kpi-label">${isAr ? 'السبيكة والمعالجة' : 'Alloy & Temper'}</div>
+              <div class="kpi-val">EN AC-48000 T6</div>
+              <div class="kpi-sub">AlSi12CuNiMg (~12% Si)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">${isAr ? 'قطر السلندر الاسمي' : 'Nominal Bore'}</div>
+              <div class="kpi-val">Ø56.00 mm</div>
+              <div class="kpi-sub">${isAr ? 'الجونلة 55.964 mm' : 'Skirt OD 55.964 mm'}</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">${isAr ? 'حجم الإنتاج السنوي' : 'Annual Target'}</div>
+              <div class="kpi-val">30,000 / yr</div>
+              <div class="kpi-sub">${isAr ? 'Takt Time = 217.7 ثانية' : 'Takt = 217.7 s/part'}</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">${isAr ? 'المسار المختار والتكلفة' : 'Chosen Route & Cost'}</div>
+              <div class="kpi-val">$6.13 / part</div>
+              <div class="kpi-sub">${isAr ? 'سباكة جاذبية GDC + T6 + CNC + MoS₂' : 'GDC + T6 + CNC + MoS₂'}</div>
+            </div>
+          </div>
+          <div style="margin-top:14px; font-size:0.84rem; color:var(--muted);">
+            <strong style="color:var(--text)">${isAr ? 'فريق المشروع:' : 'Project Team:'}</strong> ${team.join(' • ')}
+          </div>
+        </div>
+
+        <div class="grid-3">${cardsHtml}</div>
+      `;
+    }
+
+    function renderTaskSummary(id, isAr) {
+      if (id === 't1') return `
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'تشريح البستم ومميزاته الـ 9 (USHA NCS67)' : 'Component Anatomy & 9 OEM Special Features'}</div>
+          <p style="margin-bottom:12px">${isAr
+            ? 'الشغلة عبارة عن بستم ألومنيوم من النوع الـ Slipper (خفيف ومقطوع من الجناب)، فيه 3 مجاري شنابر، وتقبين للبنز (Pin bosses)، وتجويف مفتوح تحت التاج.'
+            : 'Slipper-type aluminium piston with three ring grooves, two pin bosses, and an open under-crown cavity.'}</p>
+          <div class="grid-3">
+            <div class="kpi-box"><div class="kpi-label">1. ${isAr ? 'تاج As-cast' : 'As-cast crown'}</div><div class="kpi-sub">${isAr ? 'من غير خراطة؛ حبيبات ناعمة ومتانة ومقاومة حرارة أعلى.' : 'Unmachined; fine grain, strength & heat resistance.'}</div></div>
+            <div class="kpi-box"><div class="kpi-label">2. ${isAr ? '10 تقوب زيت (5 كل جنب)' : '10 oil holes (5/side)'}</div><div class="kpi-sub">${isAr ? 'في مجرى شنبر الزيت؛ تصريف أسرع وتقليل استهلاك الزيت.' : 'In oil groove; faster drainage & lower oil consumption.'}</div></div>
+            <div class="kpi-box"><div class="kpi-label">3. ${isAr ? 'شطف تحت مجرى الزيت' : 'Chamfer below oil groove'}</div><div class="kpi-sub">${isAr ? 'تصريف زيت أفضل وتقليل تآكل الجونلة.' : 'Better oil drainage & reduced skirt wear.'}</div></div>
+            <div class="kpi-box"><div class="kpi-label">4. ${isAr ? 'ترحيل تقب البنز (Offset)' : 'Pin-bore offset'}</div><div class="kpi-sub">${isAr ? 'يمنع خبط البستم (Piston slap) عند TDC/BDC ويقلل الصوت.' : 'Smooth tilt at TDC/BDC; eliminates slap & noise.'}</div></div>
+            <div class="kpi-box"><div class="kpi-label">5. ${isAr ? 'تفريغ As-cast حول البنز' : 'As-cast pin-bore relief'}</div><div class="kpi-sub">${isAr ? 'يمنع القفش (Seizure) على المحور الصغير ويصرف الزيت.' : 'Avoids minor-axis seizure & drains oil to sump.'}</div></div>
+            <div class="kpi-box"><div class="kpi-label">6. ${isAr ? 'طلاء D-10 على الجونلة' : 'D-10 skirt coating'}</div><div class="kpi-sub">${isAr ? 'تزييت مبدئي، مقاومة تآكل، ومنع القفش.' : 'Initial lubrication, seizure-free & wear resistance.'}</div></div>
+            <div class="kpi-box"><div class="kpi-label">7. ${isAr ? 'نقط قياس على الجونلة' : 'Measuring points'}</div><div class="kpi-sub">${isAr ? 'نقط محددة عشان تقيس القطر صح في المصنع.' : 'Dedicated points for easy diameter verification.'}</div></div>
+            <div class="kpi-box"><div class="kpi-label">8. ${isAr ? 'تصميم Slipper' : 'Slipper design'}</div><div class="kpi-sub">${isAr ? 'وزن أخف، توجيه أحسن، وتوفير بنزين.' : 'Lower weight, better guidance & fuel efficiency.'}</div></div>
+            <div class="kpi-box"><div class="kpi-label">9. ${isAr ? 'شطف كشط (Scraping chamfer)' : 'Scraping chamfer'}</div><div class="kpi-sub">${isAr ? 'في آخر الجونلة تحت؛ ينظم فيلم الزيت ويقلل التآكل.' : 'Bottom end chamfer; regulates oil film & wear.'}</div></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span class="accent-bar"></span>${isAr ? 'الوظيفة والأجزاء المتعشقة (Mating)' : 'Functions & Mating Interfaces'}</div>
+            <ul class="clean-list">
+              <li>${isAr ? 'يستحمل ضغط غازات الحريق العالي وينقل القوة للبيل عن طريق <strong>بنز البستم (Gudgeon pin)</strong>.' : 'Withstands combustion gas pressure and transmits axial force to connecting rod via gudgeon pin.'}</li>
+              <li>${isAr ? 'يهرب الحرارة من غرفة الحريق للسلندر، ويحكم الغازات والزيت.' : 'Transfers heat to cylinder wall and seals against blow-by gases and excess oil.'}</li>
+              <li>${isAr ? '<strong>الشنبر الأول:</strong> صلب منترت بالغاز (Gas-nitrided) بشطف داخلي.' : '<strong>Top ring:</strong> Gas-nitrided steel with inside bevel.'}</li>
+              <li>${isAr ? '<strong>الشنبر التاني:</strong> صلب مطلي كروم مسلوب (Taper).' : '<strong>2nd ring:</strong> Chrome-plated steel taper ring.'}</li>
+              <li>${isAr ? '<strong>شنبر الزيت:</strong> RIKVENT بشرائح مطلية كروم/باركرايزد.' : '<strong>Oil ring:</strong> RIKVENT with chrome-plated/parkerised rails.'}</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="accent-bar"></span>${isAr ? 'أحمال التشغيل القاسية' : 'Operating Loads & Environment'}</div>
+            <div class="grid-2">
+              <div class="kpi-box"><div class="kpi-label">${isAr ? 'أقصى ضغط حريق' : 'Peak Gas Pressure'}</div><div class="kpi-val">~8.5 MPa</div></div>
+              <div class="kpi-box"><div class="kpi-label">${isAr ? 'سرعة الموتور' : 'Max Engine Speed'}</div><div class="kpi-val">9,000 rpm</div></div>
+              <div class="kpi-box"><div class="kpi-label">${isAr ? 'تصريف الحرارة بالشنابر' : 'Heat via Rings/Liner'}</div><div class="kpi-val">~65%</div></div>
+              <div class="kpi-box"><div class="kpi-label">${isAr ? 'الاحتكاك' : 'Friction Regime'}</div><div class="kpi-val" style="font-size:0.86rem">Boundary–Hydro</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'مقاسات الـ OEM المعتمدة (وملاحظة القياس اليدوي)' : 'Reconciled OEM Design Dimensions'}</div>
+          <div class="callout warn">
+            <strong>${isAr ? 'ليه اعتمدنا مقاسات OEM بدل القياس اليدوي؟' : 'Why OEM Datasheet Dimensions Were Used:'}</strong>
+            ${isAr ? 'في جدول 1.2، قياس العينة اليدوي طلع فروقات عن الـ Standard (مثلاً القطر الخارجي Ø55.00 بدل Ø55.16، وتقب البنز Ø14.00 بدل Ø15.00)، فتم اعتماد مقاسات الكتالوج الرسمي لـ CAD والتصميم.' : 'Specimen measurements (Table 1.2) deviated from standard values (e.g., OD Ø55.00 vs Ø55.16 mm; pin bore Ø14.00 vs Ø15.00 mm), so official OEM datasheet dimensions were used for CAD.'}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>${isAr ? 'البُعد' : 'Parameter'}</th><th>${isAr ? 'القيمة' : 'Value'}</th><th>${isAr ? 'المصدر' : 'Source'}</th></tr></thead>
+              <tbody>
+                <tr><td>${isAr ? 'قطر السلندر الاسمي (D)' : 'Nominal bore diameter, D'}</td><td class="mono">56.000 mm</td><td>OEM [1],[2]</td></tr>
+                <tr><td>${isAr ? 'قطر جونلة البستم (STD)' : 'Piston skirt diameter (STD)'}</td><td class="mono">55.964 mm</td><td>OEM [1],[2]</td></tr>
+                <tr><td>${isAr ? 'خلوص البستم مع السلندر' : 'Piston-to-liner clearance'}</td><td class="mono">0.036 mm</td><td>OEM [1],[2]</td></tr>
+                <tr><td>${isAr ? 'بنز البستم (طول × قطر)' : 'Gudgeon pin (L × OD)'}</td><td class="mono">41.00 × 15.00 mm</td><td>OEM [2]</td></tr>
+                <tr><td>${isAr ? 'خلوص البنز مع التقب' : 'Pin-to-bore clearance'}</td><td class="mono">+0.006 to +0.017 mm</td><td>OEM [1]</td></tr>
+                <tr><td>${isAr ? 'ارتفاع الانضغاط (Hc) / الكلي (H)' : 'Compression Hc / Total H'}</td><td class="mono">19.700 / 34.700 mm</td><td>OEM [1],[2]</td></tr>
+                <tr><td>${isAr ? 'سمك الشنابر (أول/تاني/زيت)' : 'Ring grooves (top/2nd/oil)'}</td><td class="mono">0.80 / 0.80 / 1.50 mm</td><td>OEM [1],[2]</td></tr>
+                <tr><td>${isAr ? 'سمك التاج / عرض كرسي البنز' : 'Crown thickness / Pin-boss span'}</td><td class="mono">3.00 mm / 20.00 mm</td><td>Drawing Spec</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      if (id === 't2') return `
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'الاختبارات غير الإتلافية (NDT)' : 'Non-Destructive Material Tests (NDT)'}</div>
+          <div class="grid-4">
+            <div class="kpi-box"><div class="kpi-label">${isAr ? 'اختبار المغناطيس' : 'Magnet Test'}</div><div class="kpi-val">${isAr ? 'لا ينجذب' : 'No Attraction'}</div><div class="kpi-sub">${isAr ? 'معدن غير حديدي' : 'Non-ferrous base'}</div></div>
+            <div class="kpi-box"><div class="kpi-label">${isAr ? 'الكتلة (ميزان ديجيتال)' : 'Mass (m)'}</div><div class="kpi-val">120.5 g</div><div class="kpi-sub">±0.5 g</div></div>
+            <div class="kpi-box"><div class="kpi-label">${isAr ? 'الحجم (إزاحة المية)' : 'Volume (V)'}</div><div class="kpi-val">44.6 cm³</div><div class="kpi-sub">±0.5 cm³</div></div>
+            <div class="kpi-box"><div class="kpi-label">${isAr ? 'الكثافة المحسوبة (ρ)' : 'Density (ρ = m/V)'}</div><div class="kpi-val">2.70 ± 0.03</div><div class="kpi-sub">g/cm³ (±1.20%)</div></div>
+          </div>
+          <div class="formula-box">ρ = m / V = 120.5 g / 44.6 cm³ = 2.702 g/cm³ ≈ 2.70 ± 0.03 g/cm³  (Matches Al-Si alloys: 2.68–2.74 g/cm³)</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'السبيكة المختارة: EN AC-48000 (AlSi12CuNiMg) T6' : 'Material Specification: EN AC-48000-T6 (EN 1706)'}</div>
+          <ul class="clean-list">
+            <li>${isAr ? '<strong>أحسن من الحديد الزهر:</strong> كثافتها قليلة فتقلل أحمال القصور الذاتي عند 9,000 rpm، وتوصيلها الحراري أعلى بحوالي <strong>3 أضعاف</strong> (ممتاز لموتور تبريد هواء).' : '<strong>Over Grey Cast Iron:</strong> Low density cuts reciprocating inertia at 9,000 rpm; ~3× higher thermal conductivity improves air-cooled heat rejection.'}</li>
+            <li>${isAr ? '<strong>أحسن من السبائك المطروقة (4032 / 2618):</strong> فيها ~12% سيليكون (قريبة من الـ Eutectic) فسيولتها ممتازة في السباكة بالجاذبية (GDC)، معامل تمددها الحراري واطي (~19 µm/m·K)، وتكلفتها أقل عند 30,000 حتة/سنة.' : '<strong>Over Forged Alloys (4032/2618):</strong> Near-eutectic ~12% Si gives excellent fluidity for GDC, low thermal expansion (~19 µm/m·K), and lower unit cost at 30k/yr.'}</li>
+            <li>${isAr ? '<strong>إضافات Cu, Ni, Mg:</strong> بتسمح بالتقسية بالترسيب (T6) عشان تستحمل الإجهاد الحراري.' : '<strong>Cu, Ni, Mg additions:</strong> Enable T6 precipitation hardening for elevated-temperature thermal-fatigue strength.'}</li>
+          </ul>
+          <div class="callout warn">
+            <strong>${isAr ? 'ملاحظة مهمة للمناقشة (Limitation):' : 'Key Limitation:'}</strong>
+            ${isAr ? 'ماتعملش تحليل كيميائي ولا اختبار صلادة على العينة، فإحنا اعتمدنا EN AC-48000-T6 بناءً على الكثافة ومواصفة المشروع.' : 'No chemical analysis, hardness test, or mechanical-property test was performed on the specimen to positively confirm EN AC-48000-T6.'}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'أدلة وبصمات عمليات التصنيع على البستم' : 'Visual Evidence of Manufacturing Processes'}</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>${isAr ? 'العلامة اللي شوفناها' : 'Observed Feature'}</th><th>${isAr ? 'المكان' : 'Location'}</th><th>${isAr ? 'العملية اللي عملتها' : 'Process Evidence'}</th></tr></thead>
+              <tbody>
+                <tr><td>${isAr ? 'سطح مطفي محبب (غير مخرط)' : 'As-cast granular matte texture'}</td><td>${isAr ? 'التاج وتفريغ البنز' : 'Crown & under-crown relief'}</td><td>${isAr ? 'سباكة جاذبية في اسطمبة معدنية (GDC) سيبناها As-cast' : 'Gravity permanent-mold casting left unmachined'}</td></tr>
+                <tr><td>${isAr ? 'زوايا سحب (3°–5°) وانحناءات ناعمة' : 'Draft angles & smooth fillets'}</td><td>${isAr ? 'الأعصاب الداخلية وكرسي البنز' : 'Internal ribs & boss walls'}</td><td>${isAr ? 'عشان خروج الدليك المعدني المفكك (Collapsible core)' : 'Withdrawal of split steel cores / mold halves'}</td></tr>
+                <tr><td>${isAr ? 'خطوط فصل خفيفة (Parting lines)' : 'Faint parting lines'}</td><td>${isAr ? 'التجويف الداخلي وقصّة الجونلة' : 'Inner cavity & skirt cutout'}</td><td>${isAr ? 'مكان تلاقي نصين الاسطمبة الصلب' : 'Mating plane of multi-piece steel die'}</td></tr>
+                <tr><td>${isAr ? 'خطوط خراطة دائرية ناعمة' : 'Fine circumferential grooves'}</td><td>${isAr ? 'الجونلة، الأكتاف، وشطف الكشط' : 'Outer skirt, lands & chamfer'}</td><td>${isAr ? 'خراطة CNC دقيقة بقلم كربيد/ماس' : 'Precision CNC lathe turning'}</td></tr>
+                <tr><td>${isAr ? 'مجاري حادة (0.80 / 1.50 mm)' : 'Sharp radial groove flanks'}</td><td>${isAr ? 'مجاري الشنابر التلاتة' : 'Top, 2nd & oil ring grooves'}</td><td>${isAr ? 'تفتيح مجاري (Plunge grooving) على مخرطة CNC' : 'Precision CNC plunge grooving'}</td></tr>
+                <tr><td>${isAr ? '10 تقوب (5 كل جنب)' : 'Drilled holes (5 per side)'}</td><td>${isAr ? 'مجرى شنبر الزيت' : 'Oil groove & lower flank'}</td><td>${isAr ? 'تثقيب قطري ثانوي وإزالة رايش' : 'Secondary radial drilling & deburring'}</td></tr>
+                <tr><td>${isAr ? 'تقب لامع زي المراية + طلاء غامق' : 'Mirror-smooth bore & dark skirt'}</td><td>${isAr ? 'تقب Ø15 mm والجونلة' : 'Ø15 pin bore & thrust faces'}</td><td>${isAr ? 'ريمر + هوننج لتقب البنز، وطلاء D-10/MoS₂ للجونلة' : 'Reaming/honing for bore; D-10/MoS₂ coating on skirt'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      if (id === 't3') return `
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'مواصفات لوحة الإنتاج (Production Drawing)' : 'Production Drawing & General Tolerances'}</div>
+          <p style="font-size:0.9rem;margin-bottom:10px">${isAr
+            ? 'اللوحة بتتكون من 5 مساقط: قطاع أمامي (Section A-A)، مسقط أفقي (Top)، سفلي (Bottom)، جانبي (Side)، ومنظور 3D. الإسقاط أوروبي (First Angle)، التفاوتات العامة <strong>ISO 2768-m</strong> (خطي وزاوي) و <strong>ISO 2768-K</strong> (هندسي).'
+            : '5 views: Front Section A-A, Top Plan, Bottom, Side Elevation, and Isometric 3D. First Angle Projection (Scale 1:1 & 2:1); General tolerances: <strong>ISO 2768-m</strong> (linear/angular) and <strong>ISO 2768-K</strong> (geometrical).'}</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'جدول الازدواجات الأربعة (ISO 286 Fits)' : 'ISO 286 Fits & Limit Calculations'}</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${isAr ? 'الازدواج (Fit)' : 'Fit'}</th>
+                  <th>${isAr ? 'التقب (Hole)' : 'Hole Limits (mm)'}</th>
+                  <th>${isAr ? 'العمود (Shaft)' : 'Shaft Limits (mm)'}</th>
+                  <th>${isAr ? 'الخلوص (Cmin – Cmax)' : 'Clearance (mm)'}</th>
+                  <th>${isAr ? 'ملاحظة هندسية' : 'Engineering Note'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono"><strong>Fit 1:</strong> Ø56 H7/f6<br/><span style="color:var(--muted)">${isAr ? 'جونلة / سلندر' : 'Skirt / Liner'}</span></td>
+                  <td class="mono">56.000 – 56.030</td>
+                  <td class="mono">55.951 – 55.970</td>
+                  <td class="mono"><strong>0.030 – 0.079</strong></td>
+                  <td>${isAr ? 'المتوسط 0.0545 (OEM: 0.036)؛ يعوض تمدد Al (19) قصاد الزهر (11).' : 'Mean 0.0545 vs OEM 0.036; Al α=19 vs Fe α=11 µm/m·K.'}</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>Fit 2:</strong> Ø15 H6/g5<br/><span style="color:var(--muted)">${isAr ? 'بنز / كرسي' : 'Pin / Boss'}</span></td>
+                  <td class="mono">15.000 – 15.011</td>
+                  <td class="mono">14.986 – 14.994</td>
+                  <td class="mono"><strong style="color:#f87171">+0.006 – +0.025</strong></td>
+                  <td>${isAr ? '⚠️ معدي حد الـ OEM (+0.017) → لازم توفيق بالقياس!' : '⚠️ Exceeds OEM max +0.017 → Selective pairing required!'}</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>Fit 3:</strong> 0.80 H8/e9<br/><span style="color:var(--muted)">${isAr ? 'شنبر 1 و 2' : 'Top/2nd Rings'}</span></td>
+                  <td class="mono">0.800 – 0.814</td>
+                  <td class="mono">0.761 – 0.786</td>
+                  <td class="mono"><strong>0.014 – 0.053</strong></td>
+                  <td>${isAr ? 'يسمح بضغط الغاز خلف الشنبر من غير ما يقفش.' : 'Allows gas behind ring without thermal binding.'}</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>Fit 4:</strong> 1.50 H8/d9<br/><span style="color:var(--muted)">${isAr ? 'شنبر الزيت' : 'Oil Ring'}</span></td>
+                  <td class="mono">1.500 – 1.514</td>
+                  <td class="mono">1.455 – 1.480</td>
+                  <td class="mono"><strong>0.020 – 0.059</strong></td>
+                  <td>${isAr ? 'خلوص أوسع لتصريف الزيت ومنع تكتل الكربون.' : 'Wider axial clearance for rapid oil drainage.'}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span class="accent-bar"></span>${isAr ? 'التفاوتات الهندسية (GD&T — ISO 1101)' : 'GD&T Matrix (ISO 1101 / 5459)'}</div>
+            <div class="table-wrap">
+              <table style="min-width:340px">
+                <thead><tr><th>${isAr ? 'التفاوت' : 'Characteristic'}</th><th>${isAr ? 'القيمة' : 'Tol.'}</th><th>Datum</th></tr></thead>
+                <tbody>
+                  <tr><td>${isAr ? 'التمركز (Coaxiality) — تقبي البنز' : 'Coaxiality — Pin Boss Bores'}</td><td class="mono">Ø0.008 mm</td><td class="mono">B</td></tr>
+                  <tr><td>${isAr ? 'التعامد (Perpendicularity) — محور البنز' : 'Perpendicularity — Pin Axis'}</td><td class="mono">0.010 mm</td><td class="mono">A</td></tr>
+                  <tr><td>${isAr ? 'التعامد — جوانب مجاري الشنابر' : 'Perpendicularity — Ring Grooves'}</td><td class="mono">0.012 mm</td><td class="mono">A</td></tr>
+                  <tr><td>${isAr ? 'بروفيل السطح — بيضاوية الجونلة' : 'Profile of Surface — Skirt Ovality'}</td><td class="mono">0.010 mm</td><td class="mono">A</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="accent-bar"></span>${isAr ? 'خشونة السطح (Ra — ISO 1302)' : 'Surface Roughness Targets (Ra)'}</div>
+            <div class="table-wrap">
+              <table style="min-width:340px">
+                <thead><tr><th>${isAr ? 'السطح' : 'Surface'}</th><th>Ra</th><th>${isAr ? 'العملية' : 'Process'}</th></tr></thead>
+                <tbody>
+                  <tr><td>${isAr ? 'تقب البنز' : 'Pin Boss Bore'}</td><td class="mono"><strong>0.2–0.4 µm</strong></td><td>${isAr ? 'ريمر + هوننج' : 'Ream / Hone'}</td></tr>
+                  <tr><td>${isAr ? 'مجاري الشنابر' : 'Ring Grooves'}</td><td class="mono">0.8–1.6 µm</td><td>${isAr ? 'تفتيح CNC' : 'CNC Grooving'}</td></tr>
+                  <tr><td>${isAr ? 'جونلة البستم' : 'Skirt Bearing Face'}</td><td class="mono">0.8–1.6 µm</td><td>${isAr ? 'خراطة Cam + MoS₂' : 'Cam Turn + MoS₂'}</td></tr>
+                  <tr><td>${isAr ? 'تاج البستم' : 'Crown Top Face'}</td><td class="mono">3.2–6.3 µm</td><td>${isAr ? 'سباكة As-cast' : 'GDC As-Cast'}</td></tr>
+                  <tr><td>${isAr ? 'التجويف الداخلي' : 'Under-Crown Cavity'}</td><td class="mono">6.3–12.5 µm</td><td>${isAr ? 'سباكة As-cast' : 'GDC As-Cast'}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (id === 't4') {
+        const ops = [
+          ['Op 10', 'استلام وفحص الخامة', 'Raw material receipt', 'EN AC-48000، شهادة خامة وفحص بصري', 'Verify EN AC-48000 cert & lot'],
+          ['Op 20', 'الصهر وتجهيز السبيكة', 'Melting & degassing', '~720 °C (±5 °C)، نزع غازات بـ Ar/N₂', '~720 °C melt, inert Ar/N₂ degassing'],
+          ['Op 30', 'تجهيز الاسطمبة المعدنية', 'Mold preparation', 'تسخين ~300 °C + طلاء مائي مانع التصاق', 'Preheat ~300 °C, water-based die coat'],
+          ['Op 40', 'السباكة بالجاذبية (GDC)', 'Gravity die casting', 'صب ~720 °C في اسطمبة H13 (~1.66 s)', 'Pour ~720 °C into H13 mold (~1.66 s)'],
+          ['Op 50', 'التبريد، الطرد، وقص الزوايد', 'Cooling, ejection & trim', 'تبريد محكوم وقص المصبات والرايش', 'Controlled cool, trim gates/flash'],
+          ['Op 60', 'فحص السباكة المبدئي', 'Initial casting QC', 'بصري + NDT (مسامية/شروخ/انكماش)', 'Visual & NDT (porosity, cracks, misruns)'],
+          ['Op 70', 'المعالجة الحرارية T6', 'T6 heat treatment', 'محلولية ~505 °C (4–6h)، تسقية 60–80 °C، تعتيق ~175 °C (6–10h)', 'Sol. ~505 °C (4–6h), 60–80 °C quench, age ~175 °C (6–10h)'],
+          ['Op 80', 'التأكد من T6', 'T6 verification', 'اختبار صلادة وسجلات الدفعة', 'Hardness tester & batch records'],
+          ['Op 90', 'ملغية (Skipped)', 'SKIPPED', 'التاج بيتساب As-cast من غير خراطة', 'Crown retained as-cast (no machining)', true],
+          ['Op 100', 'خراطة الجونلة (Cam CNC)', 'Cam CNC skirt turning', 'Ø56.00، بيضاوية ومسلوب، V=180, f=0.20، Ra 0.8–1.6', 'Ø56.00 barrel/ovality; V=180, f=0.20; Ra 0.8–1.6 µm'],
+          ['Op 110', 'تفتيح مجاري الشنابر', 'CNC form grooving', '0.80 H8/e9 و 1.50 H8/d9، Ra 0.8–1.6', '0.80 H8/e9 & 1.50 H8/d9; Ra 0.8–1.6 µm'],
+          ['Op 120', 'ريمر وهوننج تقب البنز', 'Pin bore ream & hone', 'Ø15 H6/g5، ريمر V=20, f=0.15 ثم هوننج، Ra 0.2–0.4', 'Ø15 H6/g5; ream V=20, f=0.15 + hone; Ra 0.2–0.4 µm'],
+          ['Op 130', 'تثقيب تقوب الزيت', 'Oil drain hole drilling', '10 تقوب (5 كل جنب) Ø1.50 mm بخطوة 6.50 mm', '10 holes (5/side) Ø1.50 mm, 6.50 mm pitch'],
+          ['Op 140', 'تفريز الصبابات (شرطي)', 'Valve-relief milling (cond.)', 'تتعمل فقط لو مش طالعة من الاسطمبة', 'Only if not mold-formed'],
+          ['Op 150', 'إزالة الرايش والتنضيف', 'Deburring & cleaning', 'إزالة الرايش والزيت من غير تغيير الحواف', 'Remove burrs/contamination safely'],
+          ['Op 160', 'طلاء الجونلة MoS₂', 'MoS₂ screen-print coating', 'سمك 10–20 µm وتجفيف حراري 180–200 °C', '10–20 µm thickness, cure 180–200 °C'],
+          ['Op 170', 'الفحص النهائي (CMM)', 'Final metrology QC', 'أبعاد، GD&T، خشونة، وتوفيق البنز 6–17 µm', 'CMM, Ra, coating & pin pairing (6–17 µm)'],
+          ['Op 180', 'الاعتماد والتغليف', 'Acceptance & packing', 'توثيق التتبع (Traceability) والتغليف', 'Conformance report & protective packing']
+        ];
+        return `
+          <div class="card">
+            <div class="card-title"><span class="accent-bar"></span>${isAr ? 'خريطة خط السير (17 عملية — Op 90 ملغية)' : 'Manufacturing Process Flowchart (17 Ops)'}</div>
+            <div class="flow-grid">
+              ${ops.map(o => `
+                <div class="flow-step ${o[5] ? 'skipped' : ''}">
+                  <div class="flow-num">${o[0]}</div>
+                  <div style="font-weight:700;margin-bottom:3px">${isAr ? o[1] : o[2]}</div>
+                  <div style="color:var(--muted);font-size:0.76rem">${isAr ? o[3] : o[4]}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="callout good">
+            <strong>${isAr ? 'قاعدة الجودة في المصنع (QC Rule):' : 'Quality-Control Rule:'}</strong>
+            ${isAr ? 'المقاس الاسمي لوحده مش معيار قبول؛ القبول بيكون بالتفاوتات (Task 3). أي بستم مرفوض بيتعزل فوراً، وإعادة التشغيل (Rework) مش مسموحة غير بتصريح هندسي.' : 'Nominal size alone is not an acceptance criterion; acceptance requires meeting Task 3 tolerances, GD&T, Ra, and coating limits. Non-conforming parts are segregated; unauthorized rework is prohibited.'}
+          </div>
+        `;
+      }
+
+      if (id === 't5') return `
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? '1. حسابات السباكة بالجاذبية (GDC) وقاعدة تشفورينوف' : '1. Gravity Permanent-Mold Casting & Chvorinov Check'}</div>
+          <div class="formula-box">V_solid = 120.5 g / 2.70 g/cm³ = 44.63 cm³
+m_charge (+10%) = 120.5 × 1.10 = 132.55 g (0.13255 kg)  →  V_charge = 49.09 cm³
+t_pour (@ 0.08 kg/s) = 0.13255 / 0.08 = 1.66 s
+
+Chvorinov Riser Check (32 g riser = 11.85 cm³, H = D):
+Crown modulus = 3.00 / 2 = 1.50 mm
+D_r = ∛(4 × 11.85 / π) = 2.47 cm  →  Riser modulus (V/A)_r = D_r / 6 = 4.12 mm
+t_r / t_crown = (4.12 / 1.50)² = 7.5  ✓ (Riser freezes much later & feeds crown)</div>
+          <p style="font-size:0.88rem;color:var(--muted)">${isAr
+            ? '<strong>تأثير حرارة الاسطمبة:</strong> لو عليت أوي التجمد يبطأ والحبيبات تخشن والانكماش يزيد. لو وطيت أوي التبريد يسرع لكن المعدن يقفش وما يملاش الأجزاء الرفيعة (Misruns).'
+            : '<strong>Mold Temp Effect:</strong> Too high → slower cooling, coarser grain, longer cycle, shrinkage risk. Too low → finer grain but loss of fluidity & misruns in thin ribs.'}</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span class="accent-bar"></span>${isAr ? '2. خراطة الجونلة (Op 100 — Cam CNC)' : '2. Cam CNC Skirt Turning (Op 100)'}</div>
+            <div class="formula-box">V = 180 m/min, D = 56 mm → N = 1000×180/(π×56) = 1,023 ≈ 1,020 rpm
+f = 0.20 mm/rev → V_f = 0.20 × 1,020 = 204 mm/min
+L = 34.70 + 2 = 36.70 mm → t = 36.70 / 204 = 0.180 min = 10.8 s/pass
+a_p = 0.30 mm → MRR = 180,000 × 0.20 × 0.30 = 10,800 mm³/min
+Ra_theo ≈ f² / (32·r_ε) = 0.20² / (32 × 0.80) = 1.56 µm</div>
+            <div class="callout warn" style="margin-bottom:0">
+              ${isAr ? '<strong>انتبه:</strong> الـ 1.56 µm على الحافة تحت الـ 1.6 µm! لو زودنا التغذية الخشونة هتزيد وتبوظ، ولو قللناها أوي القلم هيحك (Rubbing) والزمن يزيد.' : '<strong>Note:</strong> 1.56 µm is borderline under the 1.6 µm limit; check with profilometer and reduce feed if needed.'}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span class="accent-bar"></span>${isAr ? '3. ريمر تقب البنز (Op 120)' : '3. Pin-Boss Bore Reaming (Op 120)'}</div>
+            <div class="formula-box">V = 20 m/min, D = 15 mm → N = 1000×20/(π×15) = 424 rpm
+f = 0.15 mm/rev → V_f = 0.15 × 424 = 63.6 mm/min
+Pre-ream Ø14.80 mm (0.10 mm/side) → A_rem = (π/4)(15² − 14.8²) = 4.68 mm²
+MRR = 4.68 × 63.6 = 297.6 mm³/min
+L = 20 + 2 = 22 mm → t = 22 / 63.6 = 0.346 min = 20.8 s</div>
+            <p style="font-size:0.86rem;color:var(--muted);margin-top:10px">${isAr
+              ? '<strong>تأثير سرعة الريمر:</strong> السرعة العالية أوي تسخن العدة وتأكلها وتغير القطر، والسرعة الواطية أوي تعمل رايش متراكم (BUE) وتطول الزمن.'
+              : '<strong>Reaming Speed Effect:</strong> Excessive speed raises heat/wear & bore drift; too low encourages built-up edge (BUE) and longer cycle.'}</p>
+          </div>
+        </div>
+      `;
+
+      if (id === 't6') return `
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'مقارنة المسارات الثلاثة (30,000 حتة/سنة)' : 'Manufacturing Routes & Unit Cost Model (Q = 30,000/yr)'}</div>
+          <div class="callout">
+            <strong>${isAr ? 'ليه استبعدنا HPDC والحدادة (Hot Forging)؟' : 'Excluded Processes:'}</strong>
+            ${isAr ? 'الـ HPDC بيحبس غازات بتعمل فقاعات في فرن T6 (505 °C)، والحدادة بتحتاج بارات غالية وتفريز 5 محاور للتجويف الداخلي فتكلفتها عالية جداً.' : 'HPDC traps gas porosity that blisters in T6 (~505 °C); Hot Forging has high billet & mandatory 5-axis under-crown CNC cost.'}
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${isAr ? 'المسار' : 'Route'}</th>
+                  <th>${isAr ? 'تقييم المصفوفة' : 'Matrix Score'}</th>
+                  <th>${isAr ? 'ثابت سنوي (F)' : 'Fixed Tooling (F)'}</th>
+                  <th>${isAr ? 'متغير (Vc)' : 'Variable (Vc)'}</th>
+                  <th>${isAr ? 'تكلفة الحتة @ 30k' : 'Unit Cost @ 30k'}</th>
+                  <th>${isAr ? 'إجمالي سنوي' : 'Annual Spend'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:rgba(6,182,212,0.1)">
+                  <td><strong>Route A: ${isAr ? 'سباكة جاذبية GDC (المختار)' : 'Gravity Permanent Mold (Chosen)'}</strong></td>
+                  <td class="mono"><strong>4.35 / 5 (#1)</strong></td>
+                  <td class="mono">$28,000</td>
+                  <td class="mono">$5.20</td>
+                  <td class="mono"><strong style="color:var(--c6)">$6.13 / part</strong></td>
+                  <td class="mono">$184,000</td>
+                </tr>
+                <tr>
+                  <td>Route B: ${isAr ? 'سباكة رمل بالراتنج' : 'Resin-Bonded Sand'}</td>
+                  <td class="mono">3.05 / 5 (#3)</td>
+                  <td class="mono">$8,000</td>
+                  <td class="mono">$9.20</td>
+                  <td class="mono">$9.47 / part</td>
+                  <td class="mono">$284,000 (+$100k)</td>
+                </tr>
+                <tr>
+                  <td>Route C: ${isAr ? 'سباكة بالعصر أوتوماتيك' : 'Automated Squeeze Cast'}</td>
+                  <td class="mono">4.00 / 5 (#2)</td>
+                  <td class="mono">$112,000</td>
+                  <td class="mono">$3.80</td>
+                  <td class="mono">$7.53 / part</td>
+                  <td class="mono">$226,000 (+$42k)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'نقط التعادل (Break-Even) والنافذة المثالية (5k – 60k)' : 'Break-Even Analysis & Cost Curves'}</div>
+          <div class="formula-box">Q_BE,1 (Route B vs A) = (28,000 − 8,000) / (9.20 − 5.20) = 5,000 parts/yr  @ $10.80/part
+Q_BE,2 (Route A vs C) = (112,000 − 28,000) / (5.20 − 3.80) = 60,000 parts/yr @ $5.67/part</div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg">
+              <!-- Background Optimal Window 5k to 60k -->
+              <rect x="92" y="25" width="322" height="225" fill="rgba(6,182,212,0.10)" />
+              <!-- Grid lines -->
+              <g stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3">
+                <line x1="60" y1="250" x2="650" y2="250" />
+                <line x1="60" y1="194" x2="650" y2="194" />
+                <line x1="60" y1="138" x2="650" y2="138" />
+                <line x1="60" y1="82" x2="650" y2="82" />
+                <line x1="60" y1="25" x2="650" y2="25" />
+              </g>
+              <!-- Axes -->
+              <line x1="60" y1="25" x2="60" y2="250" stroke="var(--muted)" stroke-width="1.5" />
+              <line x1="60" y1="250" x2="650" y2="250" stroke="var(--muted)" stroke-width="1.5" />
+              <!-- Target 30k vertical line -->
+              <line x1="237" y1="25" x2="237" y2="250" stroke="#10b981" stroke-width="2" stroke-dasharray="5,4" />
+              <!-- Route B (Sand): dashed gray -->
+              <path d="M 72 135 Q 92 162, 150 174 T 650 179" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="7,4" />
+              <!-- Route A (GDC): solid cyan -->
+              <path d="M 72 68 Q 92 162, 150 204 T 237 215 T 414 220 T 650 222" fill="none" stroke="#06b6d4" stroke-width="3.5" />
+              <!-- Route C (Squeeze): dash-dot red -->
+              <path d="M 118 25 Q 155 152, 237 199 T 414 220 T 650 229" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="9,4,2,4" />
+              <!-- Key Points -->
+              <circle cx="92" cy="162" r="5.5" fill="#06b6d4" stroke="#fff" stroke-width="1.5" />
+              <circle cx="237" cy="215" r="6" fill="#10b981" stroke="#fff" stroke-width="1.5" />
+              <circle cx="414" cy="220" r="5.5" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+              <!-- Labels -->
+              <g font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">
+                <text x="52" y="254" text-anchor="end">$3</text>
+                <text x="52" y="198" text-anchor="end">$8</text>
+                <text x="52" y="142" text-anchor="end">$13</text>
+                <text x="52" y="86" text-anchor="end">$18</text>
+                <text x="60" y="268" text-anchor="middle">0</text>
+                <text x="178" y="268" text-anchor="middle">20k</text>
+                <text x="296" y="268" text-anchor="middle">40k</text>
+                <text x="414" y="268" text-anchor="middle">60k</text>
+                <text x="532" y="268" text-anchor="middle">80k</text>
+                <text x="650" y="268" text-anchor="middle">100k</text>
+              </g>
+              <text x="355" y="290" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">${isAr ? 'حجم الإنتاج السنوي (Q)' : 'Annual Production Volume (Q)'}</text>
+              <text x="102" y="152" font-size="11" font-weight="700" fill="#06b6d4">BE1: 5k ($10.80)</text>
+              <text x="247" y="205" font-size="11" font-weight="700" fill="#10b981">${isAr ? 'الهدف 30k ($6.13)' : 'Target 30k ($6.13)'}</text>
+              <text x="422" y="208" font-size="11" font-weight="700" fill="#ef4444">BE2: 60k ($5.67)</text>
+              <!-- Legend -->
+              <rect x="435" y="34" width="205" height="72" rx="8" fill="var(--surface)" stroke="var(--border)" />
+              <line x1="448" y1="52" x2="472" y2="52" stroke="#06b6d4" stroke-width="3" />
+              <text x="480" y="56" font-size="11" fill="var(--text)">Route A: GDC (${isAr ? 'المختار' : 'Chosen'})</text>
+              <line x1="448" y1="72" x2="472" y2="72" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="5,3" />
+              <text x="480" y="76" font-size="11" fill="var(--text)">Route B: ${isAr ? 'رمل' : 'Sand'}</text>
+              <line x1="448" y1="92" x2="472" y2="92" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="7,3,2,3" />
+              <text x="480" y="96" font-size="11" fill="var(--text)">Route C: ${isAr ? 'عصر' : 'Squeeze'}</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'الـ Takt Time وطاقة المكن (وردية واحدة)' : 'Takt Time & Equipment Capacity'}</div>
+          <div class="formula-box">Available = 250 days × 7.5 h = 1,875 h/yr = 112,500 min/yr
+Gross starts (3% scrap) = 30,000 / 0.97 ≈ 31,000 parts/yr
+Takt Time = 112,500 / 31,000 = 3.63 min/part = 217.7 s/part (~16.5 parts/hr)</div>
+          <p style="font-size:0.88rem;color:var(--muted)">${isAr
+            ? 'كل المكن دورته أسرع بكتير من الـ 217.7 ثانية (السباكة ~50s، مخرطة الـ Cam ~50s، تفتيح المجاري ~50s، الريمر والهوننج ~85s، الـ VMC ~55s)، فماكينة واحدة من كل نوع تكفي!'
+            : 'Every machine cycle is well below 217.7 s (GDC ~50 s, Cam lathe ~50 s, Grooving ~50 s, Ream/Hone ~85 s, VMC ~55 s), so 1 unit of each machine suffices.'}</p>
+        </div>
+      `;
+
+      if (id === 't7') return `
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'أخطر العمليات في المصنع (ISO 45001 — مصفوفة 5×5)' : 'High & Critical HSE Risks (ISO 45001 5×5 Matrix)'}</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Op</th><th>${isAr ? 'الخطر الأساسي' : 'Primary Hazard'}</th><th>Ri</th><th>${isAr ? 'إجراءات التحكم (Hierarchy)' : 'Key Controls'}</th><th>Rr</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">Op 20</td><td>${isAr ? 'طرطشة ألومنيوم 720 °C، انفجار بخار من سبايك مبلولة، أبخرة' : 'Molten Al (~720 °C) splash, wet-ingot steam explosion, fumes'}</td><td><span class="pill pill-crit">20 Crit</span></td><td>${isAr ? 'تسخين السبايك >150 °C، شفاط LEV، بدلة ألومنيوم EN ISO 11612' : 'Preheat ingots >150 °C, hood LEV, aluminized FR suit'}</td><td><span class="pill pill-med">5 Med</span></td></tr>
+                <tr><td class="mono">Op 40</td><td>${isAr ? 'طرطشة صب، قفش المكبس الهيدروليك، إجهاد حراري' : 'Pour splash, hydraulic clamp crush, heat stress'}</td><td><span class="pill pill-high">15 High</span></td><td>${isAr ? 'حواجز، ستائر ضوئية، تشغيل بإيدين، مغرفة ميكانيكية' : 'Splash shields, light curtains, 2-hand start, mechanical ladle'}</td><td><span class="pill pill-low">4 Low</span></td></tr>
+                <tr><td class="mono">Op 50</td><td>${isAr ? 'بتر من مكبس القص، حروق، جروح رايش' : 'Trim-press amputation, hot burns, sharp flash'}</td><td><span class="pill pill-high">12 High</span></td><td>${isAr ? 'حارس بـ Interlock، كماشة وسير تبريد، جوانتي حراري' : 'Interlocked guard, dedicated tongs, heat/cut gloves'}</td><td><span class="pill pill-low">3 Low</span></td></tr>
+                <tr><td class="mono">Op 70</td><td>${isAr ? 'حروق فرن 505 °C، فوران بخار التسقية، كهرباء' : '505 °C burns, quench steam eruption, electrical'}</td><td><span class="pill pill-high">12 High</span></td><td>${isAr ? 'ونش أوتوماتيك، غطاء تسقية مقفول، LOTO' : 'Auto hoist, enclosed quench hood, LOTO'}</td><td><span class="pill pill-low">4 Low</span></td></tr>
+                <tr><td class="mono">Op 100</td><td>${isAr ? 'طيران الشغلة، قابلية اشتعال غبار الألومنيوم (NFPA 484)' : 'Workpiece ejection, Al dust flammability (NFPA 484)'}</td><td><span class="pill pill-high">12 High</span></td><td>${isAr ? 'باب Interlock، حساس ضغط ظرف، مجمع غبار رطب' : 'Interlocked guard, chuck sensor, wet dust collector'}</td><td><span class="pill pill-low">3 Low</span></td></tr>
+                <tr><td class="mono">Op 160</td><td>${isAr ? 'أبخرة مذيبات VOCs، اشتعال في فرن التجفيف' : 'Solvent/VOC inhalation, curing-oven ignition'}</td><td><span class="pill pill-high">12 High</span></td><td>${isAr ? 'حبر مائي Low-VOC، شفاط كابينة، حساس LEL للفرن' : 'Low-VOC ink, booth LEV, oven LEL interlock, OV respirator'}</td><td><span class="pill pill-low">3 Low</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><span class="accent-bar"></span>${isAr ? 'اتزان الخامة والبيئة (ISO 14001)' : 'Environmental Mass Balance'}</div>
+            <div class="grid-2">
+              <div class="kpi-box"><div class="kpi-label">${isAr ? 'كفاءة الخامة (Baseline)' : 'Baseline Util.'}</div><div class="kpi-val">90.91%</div><div class="kpi-sub">120.5 / 132.55 g</div></div>
+              <div class="kpi-box"><div class="kpi-label">${isAr ? 'كفاءة صافية بالمصنع' : 'Net Plant Util.'}</div><div class="kpi-val">91.08%</div><div class="kpi-sub">${isAr ? 'بعد صهر 95% مصبات' : '95% gate remelt'}</div></div>
+              <div class="kpi-box"><div class="kpi-label">${isAr ? 'صبّة واحدة (Gross)' : 'Single-Pass Gross'}</div><div class="kpi-val">74.06%</div><div class="kpi-sub">162.7 g pour</div></div>
+              <div class="kpi-box"><div class="kpi-label">${isAr ? 'إعادة التدوير (EoL)' : 'Recyclability'}</div><div class="kpi-val">&gt;95%</div><div class="kpi-sub">${isAr ? '~5% من طاقة الصهر الأولي' : '~5% primary energy'}</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span class="accent-bar"></span>${isAr ? 'ترتيب العمليات الأكثر استهلاكاً للطاقة' : 'Energy-Intensive Operations Ranking'}</div>
+            <ul class="clean-list">
+              <li><strong>#1 Op 20 (${isAr ? 'الصهر والتثبيت' : 'Melting'}):</strong> <span class="mono">~0.8–1.0 kWh/kg</span> — ${isAr ? 'أغطية عازلة وتسخين سبايك بحرارة العادم.' : 'Insulated lids & waste-heat preheating.'}</li>
+              <li><strong>#2 Op 70 (T6):</strong> <span class="mono">~1.0–1.5 kWh/kg</span> — ${isAr ? 'ملء السلة بالكامل (~600 حتة/دفعة).' : 'Full-basket loading (~600 parts/batch).'}</li>
+              <li><strong>#3 Ops 100–140 (CNC):</strong> <span class="mono">~0.3–0.5 kWh/part</span> — ${isAr ? 'ترك التاج As-cast ومضخات VFD.' : 'As-cast crown & VFD pumps.'}</li>
+              <li><strong>#4 Op 160 (MoS₂):</strong> <span class="mono">~0.08–0.12 kWh/part</span> — ${isAr ? 'تجفيف بالأشعة تحت الحمراء (IR).' : 'Zoned IR curing.'}</li>
+            </ul>
+          </div>
+        </div>
+      `;
+
+      if (id === 't8') return `
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'أكبر 3 نقط ضعف في المشروع وإزاي نصلحهم (Task 8)' : 'Top 3 Critical Weaknesses & Improvements (Task 8)'}</div>
+          <div class="callout warn">
+            <strong>1. ${isAr ? 'خلوص البنز معدي حد الـ OEM (Weakness 1)' : 'Weakness 1: Pin Clearance Exceeds OEM Maximum'}</strong>
+            ${isAr ? 'ازدواج Ø15 H6/g5 بيدي 6–25 µm وأقصى حد لـ OEM هو 17 µm. حتى الفرز لمجموعتين بيفشل (بيوصل لـ 21 µm). <strong>الحل:</strong> قياس وتوفيق فعلي (6–17 µm) عند Op 170 + اتفاق درجات مقاسات مع المورد + مراقبة SPC بـ Cpk ≥ 1.33 (ISO 22514).' : 'Ø15 H6/g5 gives 6–25 µm vs OEM max 17 µm (even 2-grade sorting yields up to 21 µm). <strong>Fix:</strong> Measure & pair every pin/bore to 6–17 µm at Op 170, agree supplier size grades, and apply SPC at Cpk ≥ 1.33 (ISO 22514).'}
+          </div>
+          <div class="callout warn">
+            <strong>2. ${isAr ? 'عمليات خاصة مش معتمدة تجريبياً (Weakness 2)' : 'Weakness 2: Unvalidated Special Processes'}</strong>
+            ${isAr ? 'تغذية السباكة (مفيش ثابت اسطمبة Cm)، معالجة T6، وطلاء MoS₂ كلها أرقام تخطيطية وماتعملش اختبار صلادة أو التصاق. <strong>الحل:</strong> اعتماد قبل الإنتاج طبقاً لـ ISO 9001:2015 Clause 8.5.1(f)، تأهيل T6 حسب EN 1706، واختبار التصاق ISO 2409.' : 'Casting feeding (no Cm), T6 cycle, and MoS₂ cure/thickness are planning values only. <strong>Fix:</strong> Validate under ISO 9001:2015 Clause 8.5.1(f), qualify T6 to EN 1706 with hardness tests, and test MoS₂ adhesion per ISO 2409.'}
+          </div>
+          <div class="callout warn">
+            <strong>3. ${isAr ? 'مخاطر المعدن المنصهر والـ VOCs مالهاش بوابات توقف (Weakness 3)' : 'Weakness 3: Molten Metal & VOC Exposure Lack Safety Gates'}</strong>
+            ${isAr ? 'Ops 20 & 40 (Ri=15–20) و Op 160 (Ri=12) مفيش ليهم نقاط Go/No-Go إجبارية في جدول خط السير. <strong>الحل:</strong> فرن تسخين سبايك ≥150 °C بـ Interlock، مغرفة أوتوماتيك بحواجز ISO 13849-1، حبر Low-VOC، وفحص جفاف و LEV إجباري في Task 4.' : 'Ops 20/40 (Ri=15–20) and Op 160 (Ri=12) lack mandatory hold points in the route sheet. <strong>Fix:</strong> Interlocked ≥150 °C ingot preheat oven, automated dosing ladle (ISO 13849-1), low-VOC ink, and mandatory pre-pour dryness & LEV go/no-go gates.'}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="accent-bar"></span>${isAr ? 'الملحق A: الـ 6 نقط المفتوحة (أشهر أسئلة المناقشة!)' : 'Appendix A: 6 Open Technical Items (Defense Traps)'}</div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>${isAr ? 'الموضوع' : 'Subject'}</th><th>${isAr ? 'الملاحظة / التناقض' : 'Observation'}</th><th>${isAr ? 'المطلوب' : 'Action Required'}</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">1</td><td>${isAr ? 'جدول 1.2' : 'Table 1.2'}</td><td>${isAr ? 'القطر القياسي Ø55.16 قصاد 55.964 OEM، ومجرى الزيت 1.60 قصاد 1.50.' : 'Standard OD Ø55.16 vs 55.964 OEM; oil groove 1.60 vs 1.50.'}</td><td>${isAr ? 'تأكيد الـ Standard وإعادة الحساب.' : 'Confirm standards & recalculate.'}</td></tr>
+                <tr><td class="mono">2</td><td>${isAr ? 'لوحة الـ CAD' : 'Production Drawing'}</td><td>${isAr ? 'لوحة A2 (مش A3) وناقصها قطاع، GD&T، خشونة، و Title block.' : 'A2 sheet lacks section view, GD&T, Ra & title block.'}</td><td>${isAr ? 'استكمال اللوحة وإعادة إصدارها.' : 'Complete & re-issue drawing.'}</td></tr>
+                <tr><td class="mono">3</td><td>${isAr ? 'التاج والكرسي' : 'Crown & Boss'}</td><td>${isAr ? 'تأكيد سمك التاج 3.00 mm وعرض الكرسي 20.00 mm.' : 'Confirm 3.00 mm crown & 20.00 mm boss reaming length.'}</td><td>${isAr ? 'التحقق على قطاع ومراجعة زمن الريمر.' : 'Verify on section view.'}</td></tr>
+                <tr><td class="mono">4</td><td>${isAr ? 'خامة السلندر' : 'Liner Material'}</td><td>${isAr ? 'Fit 1 افترض السلندر زهر، والكتالوج قال البلوك ألومنيوم بس.' : 'Fit 1 assumes cast iron liner; circular only states Al block.'}</td><td>${isAr ? 'تأكيد خامة القميص ومعامل التمدد.' : 'Confirm liner material & α.'}</td></tr>
+                <tr><td class="mono">5</td><td>${isAr ? 'طلاء الجونلة' : 'Skirt Coating'}</td><td>${isAr ? 'OEM قال D-10، الخطة MoS₂، والصور مبينة جونلة لامعة!' : 'OEM D-10 vs MoS₂ plan; photos show bright skirt vs dark in Table 2.1.'}</td><td>${isAr ? 'تأكيد نوع وحالة الطلاء.' : 'Confirm coating type & condition.'}</td></tr>
+                <tr><td class="mono">6</td><td>${isAr ? 'المصادر' : 'Sources'}</td><td>${isAr ? 'أحمال التشغيل والتكلفة والطاقة تقديرات من الفريق.' : 'Loads, cost & energy inputs are team planning estimates.'}</td><td>${isAr ? 'إضافة مراجع أولية عند توفرها.' : 'Add primary citations.'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // QUIZ RENDERER
+    // =========================================================
+    function initQuiz(taskId) {
+      state.quiz = { taskId, index: 0, answered: false, selected: null, correctCount: 0, missed: [] };
+    }
+
+    function renderQuiz(taskId, isAr) {
+      const list = QUIZZES[taskId] || [];
+      if (state.quiz.taskId !== taskId) initQuiz(taskId);
+      const qState = state.quiz;
+      const t = UI[state.lang];
+
+      if (qState.index >= list.length) {
+        const pct = Math.round((qState.correctCount / list.length) * 100);
+        const missedHtml = qState.missed.length ? `
+          <div style="margin-top:18px;text-align:start">
+            <h4 style="margin-bottom:10px">${t.reviewTitle}</h4>
+            ${qState.missed.map(m => `
+              <div class="callout warn">
+                <strong>${m.q[state.lang]}</strong>
+                <div style="font-size:0.84rem;margin-top:4px">${t.yourAns} ${m.opts[state.lang][m.picked]}</div>
+                <div style="font-size:0.84rem;color:#34d399;font-weight:700">${t.correctAns} ${m.opts[state.lang][m.ans]}</div>
+                <div style="font-size:0.83rem;color:var(--muted);margin-top:4px">${m.exp[state.lang]}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <div class="card quiz-wrap" style="text-align:center">
+            <h2 style="margin-bottom:8px">${t.scoreTitle}</h2>
+            <div class="mono" style="font-size:2.4rem;font-weight:800;color:var(--accent);margin:8px 0">${qState.correctCount} / ${list.length} (${pct}%)</div>
+            <p style="color:var(--muted);margin-bottom:18px">${pct === 100 ? t.perfectMsg : t.goodMsg}</p>
+            <button class="btn btn-primary" onclick="retakeQuiz('${taskId}')">${t.retakeQ}</button>
+            ${missedHtml}
+          </div>
+        `;
+      }
+
+      const item = list[qState.index];
+      const progress = ((qState.index + (qState.answered ? 1 : 0)) / list.length) * 100;
+
+      return `
+        <div class="card quiz-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-bottom:8px">
+            <span>${t.questionOf(qState.index + 1, list.length)}</span>
+            <span class="mono">${qState.correctCount}/${list.length}</span>
+          </div>
+          <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${progress}%"></div></div>
+          <div class="quiz-q">${item.q[state.lang]}</div>
+          <div class="quiz-options">
+            ${item.opts[state.lang].map((opt, idx) => {
+              let cls = 'quiz-opt';
+              if (qState.answered) {
+                if (idx === item.ans) cls += ' correct';
+                else if (idx === qState.selected) cls += ' wrong';
+              }
+              return `<button class="${cls}" ${qState.answered ? 'disabled' : ''} onclick="answerQuiz(${idx})">${opt}</button>`;
+            }).join('')}
+          </div>
+          ${qState.answered ? `
+            <div class="quiz-feedback">
+              <strong style="color:${qState.selected === item.ans ? '#34d399' : '#f87171'}">
+                ${qState.selected === item.ans ? (isAr ? '✓ إجابة مظبوطة!' : '✓ Correct!') : (isAr ? '✕ إجابة غلط' : '✕ Incorrect')}
+              </strong>
+              <p style="margin-top:4px;color:var(--muted)">${item.exp[state.lang]}</p>
+              <button class="btn btn-primary" style="margin-top:12px" onclick="nextQuestion()">
+                ${qState.index + 1 < list.length ? t.nextQ : t.finishQ}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // ACTIONS & MAIN RENDER
+    // =========================================================
+    window.navigate = function(viewId) {
+      state.view = viewId;
+      state.tab = 'summary';
+      closeDrawer();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.setTab = function(tabName) {
+      state.tab = tabName;
+      if (tabName === 'quiz' && state.quiz.taskId !== state.view) initQuiz(state.view);
+      render();
+    };
+
+    window.answerQuiz = function(idx) {
+      const list = QUIZZES[state.view];
+      const item = list[state.quiz.index];
+      state.quiz.answered = true;
+      state.quiz.selected = idx;
+      if (idx === item.ans) {
+        state.quiz.correctCount++;
+      } else {
+        state.quiz.missed.push({ ...item, picked: idx });
+      }
+      render();
+    };
+
+    window.nextQuestion = function() {
+      const list = QUIZZES[state.view];
+      state.quiz.index++;
+      state.quiz.answered = false;
+      state.quiz.selected = null;
+      if (state.quiz.index >= list.length) {
+        const prev = state.scores[state.view]?.best || 0;
+        state.scores[state.view] = { best: Math.max(prev, state.quiz.correctCount), total: list.length };
+        localStorage.setItem('mng222_scores', JSON.stringify(state.scores));
+      }
+      render();
+    };
+
+    window.retakeQuiz = function(taskId) {
+      initQuiz(taskId);
+      render();
+    };
+
+    function setLang(lang) {
+      state.lang = lang;
+      localStorage.setItem('mng222_lang', lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      render();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('mng222_theme', state.theme);
+      document.documentElement.setAttribute('data-theme', state.theme);
+      updateThemeIcons();
+    }
+
+    function updateThemeIcons() {
+      const icon = state.theme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('desktopThemeBtn').textContent = icon;
+      document.getElementById('mobileThemeBtn').textContent = icon;
+    }
+
+    function closeDrawer() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+
+    function render() {
+      const isAr = state.lang === 'ar';
+      const t = UI[state.lang];
+
+      // Accent color
+      const currentTask = TASKS.find(x => x.id === state.view);
+      document.documentElement.style.setProperty('--accent', currentTask ? currentTask.color : 'var(--c9)');
+
+      // Brand & Lang buttons
+      document.getElementById('sidebarBrandText').textContent = t.brand;
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === state.lang);
+      });
+
+      // Sidebar Nav
+      const navHtml = `
+        <button class="nav-item ${state.view === 'home' ? 'active' : ''}" style="--item-color:var(--c9)" onclick="navigate('home')">
+          <span class="nav-left"><span class="nav-dot"></span><span class="nav-label">${t.home}</span></span>
+        </button>
+        ${TASKS.map(item => {
+          const sc = state.scores[item.id];
+          return `
+            <button class="nav-item ${state.view === item.id ? 'active' : ''}" style="--item-color:${item.color}" onclick="navigate('${item.id}')">
+              <span class="nav-left"><span class="nav-dot"></span><span class="nav-label">${item.code}: ${isAr ? item.ar : item.en}</span></span>
+              ${sc ? `<span class="nav-score">${sc.best}/${sc.total}</span>` : ''}
+            </button>
+          `;
+        }).join('')}
+      `;
+      document.getElementById('sidebarNav').innerHTML = navHtml;
+
+      // Main Content
+      const main = document.getElementById('mainContent');
+      if (state.view === 'home') {
+        main.innerHTML = renderHome(isAr);
+      } else {
+        const idx = TASKS.findIndex(x => x.id === state.view);
+        const prevTask = idx > 0 ? TASKS[idx - 1] : null;
+        const nextTask = idx < TASKS.length - 1 ? TASKS[idx + 1] : null;
+
+        main.innerHTML = `
+          <div class="page-header">
+            <div class="eyebrow">${currentTask.code}</div>
+            <h1 class="page-title">${isAr ? currentTask.ar : currentTask.en}</h1>
+            <p class="page-subtitle">${isAr ? currentTask.descAr : currentTask.descEn}</p>
+          </div>
+
+          <div class="tab-bar">
+            <button class="tab-btn ${state.tab === 'summary' ? 'active' : ''}" onclick="setTab('summary')">${t.summaryTab}</button>
+            <button class="tab-btn ${state.tab === 'quiz' ? 'active' : ''}" onclick="setTab('quiz')">${t.quizTab}</button>
+          </div>
+
+          ${state.tab === 'summary' ? renderTaskSummary(state.view, isAr) : renderQuiz(state.view, isAr)}
+
+          <div class="footer-nav">
+            <div>
+              ${prevTask ? `<button class="btn" onclick="navigate('${prevTask.id}')">← ${t.prev}: ${prevTask.code}</button>` : `<button class="btn" onclick="navigate('home')">🏠 ${t.backHome}</button>`}
+            </div>
+            <div>
+              ${nextTask ? `<button class="btn btn-primary" onclick="navigate('${nextTask.id}')">${t.next}: ${nextTask.code} →</button>` : `<button class="btn btn-primary" onclick="navigate('home')">🏠 ${t.backHome}</button>`}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+    document.getElementById('desktopThemeBtn').addEventListener('click', toggleTheme);
+    document.getElementById('mobileThemeBtn').addEventListener('click', toggleTheme);
+    document.getElementById('burgerBtn').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('drawerBackdrop').classList.toggle('open');
+    });
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    // Init
+    document.documentElement.setAttribute('data-theme', state.theme);
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    updateThemeIcons();
+    render();
+  </script>
+</body>
+</html>
